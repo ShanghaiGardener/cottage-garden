@@ -29,6 +29,7 @@ header{padding-top:22px}
 #msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
 #zoom{position:absolute;right:16px;bottom:12px;display:grid;gap:6px}
 button{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:10px;min-height:44px;min-width:44px;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
 button[aria-pressed=true]{background:var(--deep);color:var(--on)}
 #bar{display:flex;flex-wrap:wrap;gap:16px 28px;padding-block:14px 40px;align-items:end}
 fieldset{border:0;margin:0;padding:0}
@@ -44,6 +45,7 @@ input[type=range]{width:190px;height:44px;margin:0;accent-color:var(--deep);disp
 <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
 <div class="w" id="bar">
 <fieldset><legend>Garden</legend><div data-k="mode"><button data-v="now">As it is now</button><button data-v="new">Cottage concept</button></div></fieldset>
+<fieldset><legend>Patio, in the concept</legend><div data-k="patio"><button data-v="open">Open</button><button data-v="vine">Trumpet vine pergola</button><button data-v="jas">Star jasmine pergola</button></div></fieldset>
 <fieldset><legend>View</legend><div data-k="view"><button data-v="over">Overview</button><button data-v="patio">From patio</button><button data-v="gate">From gate</button><button data-v="top">Plan</button></div></fieldset>
 <fieldset><legend>Season, with flowers and sun to match</legend><div data-k="season"><button data-v="spring">Spring</button><button data-v="summer">Summer</button><button data-v="autumn">Autumn</button><button data-v="winter">Winter</button></div></fieldset>
 <div><label for="hour">Time of day: <b id="hourv"></b></label><input type="range" id="hour" min="7" max="17" step="0.5"></div>
@@ -66,6 +68,7 @@ input[type=range]{width:190px;height:44px;margin:0;accent-color:var(--deep);disp
 <h2>Nine plants, repeated, for flowers most of the year</h2>
 <p>The cottage look comes from soft, overlapping drifts. These are chosen for Shanghai’s humid summers and the shade from the camphors and nearby houses, in place of English classics such as delphiniums, lupins and English lavender, which tend to fail in the heat and wet.</p>
 <div id="list"></div>
+<p><b>If the patio has a pergola:</b> trumpet vine gives orange flowers from about June to September and drops its leaves in winter. It needs hard pruning every late winter and regular trimming in summer. Star jasmine is evergreen and calmer, with scented white flowers in late spring.</p>
 <p>Flowering months are approximate. Have a local nursery confirm varieties and spacing.</p>
 </div></section>
 <section id="check"><div class="w">
@@ -96,7 +99,7 @@ const PLANTS=[
 $('list').innerHTML=PLANTS.map(p=>`<div class="pl"><div><b>${p[1]}</b><p>${p[2]}</p></div><div class="mo">${'JFMAMJJASOND'.split('').map((m,i)=>`<span>${m}</span>`).join('')}${[...Array(12)].map((_,i)=>p[3].includes(i+1)?`<i style="background:${p[4]};opacity:1;box-shadow:inset 0 0 0 1px var(--line)"></i>`:'<i></i>').join('')}</div></div>`).join('');
 
 const SEASON={spring:[4,115],summer:[6,172],autumn:[10,283],winter:[2,46]};
-const S={mode:'new',view:'over',season:'summer',hour:10,fence:1.65,tree:true,lab:true};
+const S={mode:'new',view:'over',season:'summer',hour:10,fence:1.65,patio:'vine',tree:true,lab:true};
 const boot=d=>{Object.assign(S,d||{});try{start()}catch(e){console.error(e);$('msg').hidden=false;$('msg').textContent='The 3D view needs WebGL and could not start here. Try a recent version of Chrome, Edge or Safari.'}};
 window.claude?.hot?.snapshot?.(()=>S);
 
@@ -222,6 +225,21 @@ function around(){const b=(u0,u1,z0,z1,y0,y1,c)=>box((u0+u1)/2,y0,(z0+z1)/2,u1-u
   b(-4,5,D+3.4,D+8,0,6.6,'#d6d8d0');b(-1,2.2,D+3.3,D+3.4,.5,2.3,'#4d5a68');b(-.9,2.1,D+3.28,D+3.3,.6,2.2,'#8fa9b3');b(-4,5.2,D+2.5,D+3.4,2.5,2.62,'#4a525d');b(2.2,3.5,D+3.36,D+3.4,3.9,5.2,'#5f7079');b(-.6,.8,D+3.36,D+3.4,3.9,5.2,'#5f7079');
   b(-4,7,D+.2,D+8,-.03,-.01,'#b9b9b2');b(-4,5.6,D+1,D+1.08,0,.45,'#b7b6ae');for(let u=-4;u<5.6;u+=.13)b(u,u+.08,D+1.02,D+1.05,.45,1.75,'#5f6876');
   for(const[u,z,y,a]of[[-1.1,2.6,2.4,1],[-1.2,4.2,2.7,1.05],[-1,3.4,3.9,1]]){rod([X(u),0,z],[X(u),y,z],.06,'#6b5442','nb');crown(X(u),y,z,a,a*1.1,520,.2,['#22402a','#2c5233','#3a6640'],'nb',0)}}
+// Freestanding pergola: the rafters pass under the concrete ledge and reach out past the step.
+function pergola(){const c='#96683f',c2='#a87849',v=S.patio==='vine',a=.42,b=5.5;
+  for(const u of[a,b])for(const z of[.14,1.5]){box(u,.3,z,.11,2.12,.11,c);if(z>1)for(const d of[-1,1])if((u===a)===(d>0))rod([X(u),1.95,z],[X(u+d*.42),2.4,z],.035,c)}
+  for(const z of[.14,1.5])slab(a-.2,b+.2,z-.035,z+.035,2.42,2.56,c);
+  for(let i=0;i<11;i++){const u=a+i*(b-a)/10;slab(u-.025,u+.025,.06,2.1,2.56,2.66,c2)}
+  for(const z of[1.05,1.3,1.75,2])slab(a-.15,b+.15,z-.015,z+.015,2.66,2.69,c2);
+  const wood=v?'#7d6650':'#6b5a48',top=(u,z)=>[X(u),2.72+r(0,.05),z];
+  for(let k=0;k<(v?4:2);k++){let q=[X(5.92)+r(-.04,.04),0,.35+k*.06],n=[X(5.62)+r(-.05,.05),1.2,.9+k*.05];rod(q,n,v?.028:.014,wood);q=n;n=[X(5.58),2.5,1.4];rod(q,n,v?.026:.013,wood);q=n;
+    for(let i=0;i<7;i++){n=top(5.2-i*.75+r(-.2,.2),r(1.05,1.95));rod(q,n,v?.018:.01,wood);q=n}}
+  if(v&&(month<4||month>11)){for(let i=0;i<60;i++){const q=top(r(.3,5.5),r(1,2));rod(q,[q[0]+r(-.5,.5),q[1]+r(-.05,.15),q[2]+r(-.3,.3)],.006,wood)}return}
+  const cols=v?['#3f7a30','#5b9440','#76aa4e','#8dbb5c']:['#28492a','#35603a','#4c7a45'];
+  for(let i=0;i<1500;i++){const hang=rnd()<.22,z=hang?r(1.4,2.15):r(1,2.1);leaf(X(r(.2,5.7)),hang?r(2.25,2.7):r(2.68,2.95),z,v?.15:.12,pick(cols))}
+  for(let i=0;i<130;i++)leaf(X(r(5.45,5.75)),r(.6,2.6),r(1.1,1.55),.12,pick(cols));
+  if(v&&month>5&&month<10)for(let i=0;i<46;i++){const x=X(r(.3,5.6)),y=rnd()<.6?r(2.35,2.7):r(2.8,2.98),z=r(1.45,2.18);for(let j=0;j<4;j++){const dx=r(-.07,.07),dy=r(-.05,.05);put('ball',x+dx,y+dy,z+r(-.03,.03),.028,.028,.06,'#e8602c');put('ball',x+dx,y+dy-.01,z+.06,.05,.045,.018,pick(['#f58148','#f79a5e','#ee6d38']))}}
+  if(!v&&on('jasmine'))for(let i=0;i<420;i++)put('ball',X(r(.2,5.7)),rnd()<.5?r(2.3,2.7):r(2.8,2.97),r(1.35,2.16),.026,.022,.026,'#fffdf2')}
 const EV=['#1f3d24','#2b5030','#386339','#4a7845'];
 function kept(){
   // Metal arch with the climbing rose, against the east fence
@@ -288,6 +306,7 @@ function build(){
     gm.rotation.x=Math.PI/2;gm.scale.x=-1;gm.position.set(X(0),.02,0);gm.receiveShadow=true;root.add(gm);
     for(let i=0;i<1500;i++){const u=r(.03,3.87),z=r(1.92,3.46);if(z<edge(u)-.04&&!(u>.38&&u<.87&&z<2.47))put('ball',X(u),.024,z,.014,.008,.012,pick(['#cbb994','#e9dcc3','#b9a788','#efe6d3']))}
     for(let u=.05;u<3.86;){const s=(edge(u+.01)-edge(u-.01))/.02,a=Math.atan(s);box(u,0,edge(u),.2,.06,.09,pick(['#b0604a','#a3543f','#bd705a']),'main',a);u+=.207*Math.cos(a)}
+    if(S.patio!=='open')pergola();
     // Bench, facing the house
     const bw='#8a6a48';for(let i=0;i<4;i++)box(2.85,.43,3.02+i*.105,1.25,.03,.09,bw);for(let i=0;i<3;i++)box(2.85,.55+i*.13,3.4,1.25,.09,.025,bw);
     for(const u of[2.27,3.43]){box(u,.02,3.05,.05,.6,.05,bw);box(u,.02,3.4,.05,.88,.05,bw);box(u,.61,3.21,.06,.03,.42,bw)}
@@ -316,10 +335,10 @@ function light(){
   sun.intensity=1.4*smooth(-.02,.35,alt);sun.color.set(alt<.35?'#ffd9a8':'#fff0d8');draw();
 }
 const TAGS={now:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Gate',4.37,1.2,4.6],['Patio',2.2,.35,.8],['Rose arch',.25,1.9,2.8],['Drain',.62,.1,2.2],['Brick edging',.52,.1,3.7],['Wooden step',2.9,.15,1.8],['Evergreen',5.17,1.2,4.5],['Plant shelf',.2,2,.8],['House',2.9,5.4,.1],['Tea tree',5.95,.9,1.1],['Trumpet vine',5.3,5.7,.4],['Canna',5.95,1,.62],['Tap',5.8,.5,.12],['Storage',5.95,1.95,-.8],['Osmanthus',1.6,2.6,-6.4],['Osmanthus',4,2.6,-6.4]],
- new:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Brick path',4.4,.05,3],['Bench',2.85,.9,3.4],['Patio seating',2.2,.8,.85],['Hydrangea',1.32,.8,3.85],['China rose',3.35,.9,4.15],['Star jasmine',6.15,1.5,2.9],['Rose arch, kept',.25,1.9,2.8],['Hardy begonia',1.78,.5,3.86],['Evergreen, kept',5.17,1.2,4.5],['Gravel',1.9,.05,2.4],['Salvia',5.18,.7,2.75],['Drain, kept clear',.62,.1,2.2],['Liriope edge',5.05,.25,2.4],['House',2.9,5.4,.1]]};
+ new:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Brick path',4.4,.05,3],['Bench',2.85,.9,3.4],['Patio seating',2.2,.8,.85],['Pergola',2.9,2.6,1.6],['Hydrangea',1.32,.8,3.85],['China rose',3.35,.9,4.15],['Star jasmine',6.15,1.5,2.9],['Rose arch, kept',.25,1.9,2.8],['Hardy begonia',1.78,.5,3.86],['Evergreen, kept',5.17,1.2,4.5],['Gravel',1.9,.05,2.4],['Salvia',5.18,.7,2.75],['Drain, kept clear',.62,.1,2.2],['Liriope edge',5.05,.25,2.4],['House',2.9,5.4,.1]]};
 const v=new T.Vector3();
 function tags(){const box=$('tags');box.textContent='';if(!S.lab)return;const w=stage.clientWidth,h=stage.clientHeight,done=[];
-  for(const[t,u,y,z]of TAGS[S.mode]){v.set(X(u),y,z).project(cam);if(v.z>1||(z<-3&&cam.position.z>0))continue;const e=document.createElement('span');e.textContent=t;box.append(e);
+  for(const[t,u,y,z]of TAGS[S.mode]){if(t==='Pergola'&&S.patio==='open')continue;v.set(X(u),y,z).project(cam);if(v.z>1||(z<-3&&cam.position.z>0))continue;const e=document.createElement('span');e.textContent=t;box.append(e);
     const a=e.offsetWidth,b=e.offsetHeight,x=(v.x+1)/2*w-a/2,q=(1-v.y)/2*h-b/2;
     if(x<4||q<4||x+a>w-4||q+b>h-4||(x+a>w-70&&q+b>h-120)||done.some(d=>x<d[0]+d[2]+4&&d[0]<x+a+4&&q<d[1]+d[3]+3&&d[1]<q+b+3)){e.remove();continue}
     done.push([x,q,a,b]);e.style.transform=`translate(${x}px,${q}px)`}}
@@ -334,7 +353,7 @@ function view(){const[p,t]=VIEW[S.view],asp=stage.clientWidth/stage.clientHeight
 const SAY={new:'A brick path from gate to patio, deep flower borders and one bench under the camphors.',now:'The garden as measured and photographed in December, shown in season. Positions are approximate.'};
 function ui(){document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
   $('tree').setAttribute('aria-pressed',S.tree);$('lab').setAttribute('aria-pressed',S.lab);$('hour').value=S.hour;$('fence').value=S.fence;
-  $('hourv').textContent=Math.floor(S.hour)+(S.hour%1?':30':':00');$('fencev').textContent=(+S.fence).toFixed(2)+' m';$('say').textContent=SAY[S.mode];$('fence').disabled=S.mode==='now'}
+  $('hourv').textContent=Math.floor(S.hour)+(S.hour%1?':30':':00');$('fencev').textContent=(+S.fence).toFixed(2)+' m';$('say').textContent=SAY[S.mode];$('fence').disabled=S.mode==='now';document.querySelectorAll('[data-k=patio] button').forEach(b=>b.disabled=S.mode==='now')}
 document.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;S[k]=b.dataset.v;ui();k==='view'?view():build()});
 $('tree').onclick=()=>{S.tree=!S.tree;ui();build()};$('lab').onclick=()=>{S.lab=!S.lab;ui();draw()};
 $('hour').oninput=e=>{S.hour=+e.target.value;ui();light()};
