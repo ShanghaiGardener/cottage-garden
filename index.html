@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cottage garden concept</title>
+<meta name="claude:search" content="An interactive 3D model of a small walled villa garden in Shanghai. Switch between the garden as it is now and an English cottage planting concept, change season, time of day and fence height, and orbit the view. Pink and plum page with a flowering calendar and a list of sizes to confirm. Also: garden planner, landscape design mock-up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gloock&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6cdd4,#2b1127);--ink:light-dark(#3a1432,#fbe3e6);--card:light-dark(#fff6f4,#40203a);--deep:light-dark(#3a1432,#f6cdd4);--on:light-dark(#fff6f4,#2b1127);--line:light-dark(#3a143255,#fbe3e655)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,3.4vw,38px)}
+p{margin:.5em 0;max-width:66ch}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,44px)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-top:22px}
+#stage{position:relative;height:clamp(360px,62vh,680px);overflow:hidden;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+#tags span{position:absolute;left:0;top:0;padding:2px 9px;border-radius:99px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
+#zoom{position:absolute;right:16px;bottom:12px;display:grid;gap:6px}
+button{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:10px;min-height:44px;min-width:44px;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);color:var(--on)}
+#bar{display:flex;flex-wrap:wrap;gap:16px 28px;padding-block:14px 40px;align-items:end}
+fieldset{border:0;margin:0;padding:0}
+legend,#bar label{font-size:14px;padding:0;margin-bottom:5px;display:block}
+fieldset div{display:flex;flex-wrap:wrap;gap:5px}
+input[type=range]{width:190px;height:44px;margin:0;accent-color:var(--deep);display:block}
+</style>
+<header class="w">
+<h1>Cottage garden concept</h1>
+<p id="say">A brick path from gate to patio, deep flower borders and one bench under the camphors.</p>
+</header>
+<div id="stage" role="img" aria-label="3D model of the garden. Drag to turn it."><div id="msg">Loading the 3D garden…</div><div id="tags"></div>
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+<div class="w" id="bar">
+<fieldset><legend>Garden</legend><div data-k="mode"><button data-v="now">As it is now</button><button data-v="new">Cottage concept</button></div></fieldset>
+<fieldset><legend>View</legend><div data-k="view"><button data-v="over">Overview</button><button data-v="patio">From patio</button><button data-v="gate">From gate</button><button data-v="top">Plan</button></div></fieldset>
+<fieldset><legend>Season, with flowers and sun to match</legend><div data-k="season"><button data-v="spring">Spring</button><button data-v="summer">Summer</button><button data-v="autumn">Autumn</button><button data-v="winter">Winter</button></div></fieldset>
+<div><label for="hour">Time of day: <b id="hourv"></b></label><input type="range" id="hour" min="7" max="17" step="0.5"></div>
+<div><label for="fence">New fence height: <b id="fencev"></b></label><input type="range" id="fence" min="1" max="2.2" step="0.05"></div>
+<fieldset><legend>Show</legend><div><button id="tree">Tree canopies</button><button id="lab">Labels</button></div></fieldset>
+</div>
+
+<style>
+#plants{background:var(--card);padding-block:clamp(32px,5vw,60px)}
+.pl{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px;padding-block:14px;border-top:1px solid var(--line);align-items:center}
+.pl p{margin:0;font-size:15px}.pl b{font-size:17px}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:13px;text-align:center}
+.mo i{height:20px;border-radius:4px;background:var(--line);opacity:.35}
+@media(max-width:640px){.pl{grid-template-columns:minmax(0,1fr)}}
+#check{padding-block:clamp(32px,5vw,60px)}
+#check .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 44px;margin-top:14px}
+#check h3{margin:0 0 4px;font-size:18px}#check ul{margin:0;padding-left:1.1em}#check li{margin:5px 0}
+</style>
+<section id="plants"><div class="w">
+<h2>Nine plants, repeated, for flowers most of the year</h2>
+<p>The cottage look comes from soft, overlapping drifts. These are chosen for Shanghai’s humid summers and the shade from the camphors and nearby houses, in place of English classics such as delphiniums, lupins and English lavender, which tend to fail in the heat and wet.</p>
+<div id="list"></div>
+<p>Flowering months are approximate. Have a local nursery confirm varieties and spacing.</p>
+</div></section>
+<section id="check"><div class="w">
+<h2>Sizes to confirm before anything is ordered</h2>
+<div class="g">
+<div><h3>Measured on site</h3><ul><li>Garden 6.20 m wide, 3.00 m deep</li><li>Patio 1.60 m deep</li><li>Target height for the new fence 1.65 m</li></ul></div>
+<div><h3>Scaled from the sketch</h3><ul><li>Gate about 0.8 m, house door about 1.2 m</li><li>Side strip about 0.5 m wide</li><li>Positions of trees, tap, drain, arch and brick edging</li><li>House and back garden, shown for context only</li></ul></div>
+<div><h3>Assumed</h3><ul><li>Patio about 30 cm above the garden, with one wooden step</li><li>Soil depth and where the camphor roots run</li></ul></div>
+<div><h3>Judged by eye from photos</h3><ul><li>House height, windows, ledge and air conditioners</li><li>Camphor height, about 8 m, and canopy spread</li><li>Existing fence: about 1.15 m, rising to 1.8 m beside the patio</li><li>The house opposite and the neighbour’s trees, included for their shade</li></ul></div>
+</div></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Flowering months drive both the calendar and the flowers in the model.
+const PLANTS=[
+ ['jasmine','Star jasmine','Evergreen climber that covers the fence. Scented, copes with shade, one trim a year.',[4,5],'#fffdf2'],
+ ['rose','China rose','Tough, repeat-flowering roses for the lighter spots by the path. The existing climbing rose stays on its arch.',[4,5,6,7,8,9,10,11],'#ee7f9d'],
+ ['hydrangea','Hydrangea','Big summer heads in the part shade by the camphors. The thirstiest plant here in July and August.',[5,6,7],'#8fa3ee'],
+ ['salvia','Salvia ‘Mystic Spires’','Heat-proof blue spikes that stand in for lavender and delphinium. Needs the lighter, street side of the garden.',[5,6,7,8,9,10,11],'#5a49c8'],
+ ['begonia','Hardy begonia','Begonia grandis, a Chinese native with soft pink flowers for real shade. A gentler cousin of the red begonias in her pots.',[7,8,9,10],'#f49ab5'],
+ ['anemone','Japanese anemone','Tall, airy autumn flowers for part shade. Can spread, so thin it every few years.',[9,10],'#f7b9d3'],
+ ['daisy','Mexican fleabane','Small daisies that soften the edges, pots and steps.',[4,5,6,9,10,11],'#ffffff'],
+ ['liriope','Liriope','Evergreen edging that puts up with dry shade and camphor roots.',[7,8,9],'#9a6fd0'],
+ ['narcissus','Tazetta narcissus','Bulbs that come up through the borders in late winter.',[1,2,3],'#ffe16b']];
+$('list').innerHTML=PLANTS.map(p=>`<div class="pl"><div><b>${p[1]}</b><p>${p[2]}</p></div><div class="mo">${'JFMAMJJASOND'.split('').map((m,i)=>`<span>${m}</span>`).join('')}${[...Array(12)].map((_,i)=>p[3].includes(i+1)?`<i style="background:${p[4]};opacity:1;box-shadow:inset 0 0 0 1px var(--line)"></i>`:'<i></i>').join('')}</div></div>`).join('');
+
+const SEASON={spring:[4,115],summer:[6,172],autumn:[10,283],winter:[2,46]};
+const S={mode:'new',view:'over',season:'summer',hour:10,fence:1.65,tree:true,lab:true};
+const boot=d=>{Object.assign(S,d||{});try{start()}catch(e){console.error(e);$('msg').hidden=false;$('msg').textContent='The 3D view needs WebGL and could not start here. Try a recent version of Chrome, Edge or Safari.'}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+function start(){
+const T=THREE,stage=$('stage');
+const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false});
+R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(R.domElement);$('msg').hidden=true;$('msg').style.display='none';
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.05,80);
+const hemi=new T.HemisphereLight('#fff6ee','#8a7a62',.62),sun=new T.DirectionalLight('#fff0d8',1.35);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:11,bottom:-9,near:1,far:50});
+sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(hemi,sun,sun.target);sun.target.position.set(0,0,1);
+stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)e.stopPropagation()},{capture:true});
+const ctl=new T.OrbitControls(cam,R.domElement);ctl.maxPolarAngle=1.52;ctl.minDistance=.3;ctl.maxDistance=26;ctl.enablePan=true;
+
+/* Sketch coordinates: u = metres from the east side, z = metres from the house wall. */
+const W=6.2,D=4.6,X=u=>W/2-u;
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const r=(a,b)=>a+(b-a)*rnd(),pick=a=>a[Math.floor(rnd()*a.length)];
+const C=h=>new T.Color(h).convertSRGBToLinear();
+const leafG=new T.BufferGeometry();
+leafG.setAttribute('position',new T.Float32BufferAttribute([0,0,0,.32,.12,.5,0,0,1,-.32,.12,.5],3));
+leafG.setIndex([0,1,2,0,2,3]);leafG.computeVertexNormals();
+const G={leaf:leafG,ball:new T.IcosahedronGeometry(1,1),box:new T.BoxGeometry(1,1,1),rod:new T.CylinderGeometry(.75,1,1,8),disc:new T.CylinderGeometry(1,1,1,28),pot:new T.CylinderGeometry(1,.7,1,18)};
+const M=new T.MeshLambertMaterial({side:T.DoubleSide}),HID=new T.MeshLambertMaterial({side:T.DoubleSide,colorWrite:false,depthWrite:false});
+const ghost={};['s','e','w'].forEach(k=>ghost[k]=new T.MeshLambertMaterial({transparent:true}));['opp','nb'].forEach(k=>ghost[k]=new T.MeshLambertMaterial({transparent:true,side:T.DoubleSide}));ghost.canopy=new T.MeshLambertMaterial({transparent:true,side:T.DoubleSide});
+let root,batch;const o=new T.Object3D();
+// Every object is a scaled primitive, drawn in batches.
+function put(kind,x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0,layer='main'){
+  o.position.set(x,y,z);o.rotation.set(rx,ry,rz,'YXZ');o.scale.set(sx,sy,sz);o.updateMatrix();
+  const k=layer+'|'+kind;(batch[k]=batch[k]||[]).push([o.matrix.clone(),C(color)]);
+}
+const box=(u,y,z,w,h,d,c,layer,ry=0)=>put('box',X(u),y+h/2,z,w,h,d,c,0,ry,0,layer);
+const slab=(u0,u1,z0,z1,y0,y1,c)=>box((u0+u1)/2,y0,(z0+z1)/2,u1-u0,y1-y0,z1-z0,c);
+function flush(){
+  for(const k in batch){const[l,g]=k.split('|'),a=batch[k];
+    const m=new T.InstancedMesh(G[g],l==='hidden'?HID:ghost[l]||M,a.length);
+    a.forEach((v,i)=>{m.setMatrixAt(i,v[0]);m.setColorAt(i,v[1])});
+    m.castShadow=true;m.receiveShadow=l!=='hidden';m.frustumCulled=false;root.add(m)}
+}
+const leaf=(x,y,z,s,c,layer,up=.4)=>put('leaf',x,y,z,s*r(.7,1.1),s,s,c,-r(-.5,1)*up*2,r(0,6.3),r(-.5,.5),layer);
+function rod(a,b,w,c,layer){const v=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),L=v.length();
+  o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());o.scale.set(w,L,w);o.updateMatrix();
+  const k=(layer||'main')+'|rod';(batch[k]=batch[k]||[]).push([o.matrix.clone(),C(c)])}
+// Leaves over the shell of an ellipsoid with a dark core.
+function crown(x,y,z,a,b,n,s,cols,layer,core=.74){
+  if(core)put('ball',x,y,z,a*core,b*core,a*core,cols[0],0,r(0,3),0,layer);
+  for(let i=0;i<n;i++){const t=r(0,6.283),q=r(-.85,1),p=Math.sqrt(1-q*q),k=r(.72,1.04);
+    leaf(x+Math.cos(t)*p*a*k,y+q*b*k,z+Math.sin(t)*p*a*k,s,pick(cols),layer,.6)}
+}
+const CAM=['#2c4a22','#3f6b2c','#55813a','#6f9a45'],SHR=['#2f5128','#43703a','#5b8a46','#76a354'];
+function camphor(u,z,lean=.2){const x=X(u),L=S.tree?'canopy':'hidden',b='#5f4b3d';
+  rod([x,0,z],[x+lean,3,z],.21,b);rod([x,0,z],[x+.02,.38,z],.28,b);
+  const t=[[.75,6.3,.35,1.25],[-.75,6,-.2,1.15],[0,7.3,0,1.2],[.1,5.9,-.95,.95],[-.1,6,1,.95]];
+  rod([x+lean,2.85,z],[x+.75,5,z+.25],.13,b);rod([x+lean,2.85,z],[x-.6,4.7,z-.15],.12,b);
+  t.forEach(p=>{rod([x+(p[0]<0?-.6:.6),4.5,z],[x+p[0],p[1],z+p[2]],.045,b,L);crown(x+p[0],p[1],z+p[2],p[3],p[3]*.75,640,.19,CAM,L,0)})}
+let month;const on=k=>PLANTS.find(p=>p[0]===k)[3].includes(month);
+function pomegranate(u,z){const x=X(u),bare=month<4||month>11;rod([x,0,z],[x+.04,1.2,z],.035,'#7a6350');
+  for(let i=0;i<6;i++){const t=i*1.05,e=[x+Math.cos(t)*.42,r(1.9,2.9),z+Math.sin(t)*.36];rod([x+.04,1.15,z],e,.018,'#7a6350');
+    if(!bare)for(let j=0;j<95;j++)leaf(e[0]+r(-.3,.3),e[1]+r(-.55,.3),e[2]+r(-.3,.3),.1,pick(['#5d8c35','#79a545','#93b656']));
+    if(month===6)for(let j=0;j<4;j++)put('ball',e[0]+r(-.25,.25),e[1]+r(-.4,.3),e[2]+r(-.25,.25),.035,.045,.035,'#ea4a22');
+    if(month===10)for(let j=0;j<2;j++)put('ball',e[0]+r(-.2,.2),e[1]-r(.05,.35),e[2]+r(-.2,.2),.055,.055,.055,'#c2392f')}}
+function shrub(u,z,a,h,cols=SHR,n=170,s=.12,y=0){crown(X(u),y+h*.52,z,a,h*.5,n,s,cols)}
+const heads=(u,z,a,h,n,f)=>{for(let i=0;i<n;i++){const t=r(0,6.283),q=Math.sqrt(rnd()),x=X(u)+Math.cos(t)*a*q,zz=z+Math.sin(t)*a*q;f(x,h*(1.02-.42*q*q),zz)}};
+const P={
+ hydrangea(u,z){if(month<4||month>11){for(let i=0;i<8;i++)rod([X(u),0,z],[X(u)+r(-.25,.25),r(.35,.6),z+r(-.25,.25)],.008,'#8a7158');return}
+  shrub(u,z,.4,.8,SHR,190,.17);if(on('hydrangea'))heads(u,z,.4,.86,15,(x,y,q)=>put('ball',x,y,q,.095,.075,.095,pick(['#8fa3ee','#a9b6f5','#b99be6','#7f92e2'])))},
+ rose(u,z){shrub(u,z,.32,month<3?.55:.85,['#33502a','#4b7336','#668d48'],month<3?50:150,.1);if(on('rose'))heads(u,z,.33,.92,22,(x,y,q)=>put('ball',x,y,q,.05,.042,.05,pick(['#ee7f9d','#f6a5b8','#e2637f'])))},
+ salvia(u,z){for(let i=0;i<60;i++)leaf(X(u)+r(-.2,.2),r(.05,.38),z+r(-.18,.18),.13,pick(['#5c7f4a','#7b9a62']));
+  if(on('salvia'))for(let i=0;i<17;i++){const x=X(u)+r(-.22,.22),q=z+r(-.2,.2),h=r(.55,.8);rod([x,.1,q],[x,h,q],.006,'#5c7f4a');put('ball',x,h,q,.022,.13,.022,pick(['#5a49c8','#6f5bdd','#4a3cae']))}},
+ begonia(u,z){if(month<4||month>11)return;for(let i=0;i<50;i++)leaf(X(u)+r(-.22,.22),r(.08,.42),z+r(-.2,.2),.19,pick(['#4f7a42','#6b9450','#7d5a45','#5d8848']));
+  if(on('begonia'))for(let i=0;i<13;i++){const x=X(u)+r(-.22,.22),q=z+r(-.2,.2),t=r(.42,.6);rod([x,.1,q],[x,t,q],.005,'#a8584f');for(let j=0;j<3;j++)put('ball',x+r(-.04,.04),t-r(0,.05),q+r(-.04,.04),.024,.018,.024,pick(['#f49ab5','#f7b4c8','#ee7f9d']))}},
+ anemone(u,z){if(month<3)return;for(let i=0;i<75;i++)leaf(X(u)+r(-.26,.26),r(.05,.35),z+r(-.24,.24),.17,pick(['#3f6b35','#588446','#6d9a55']));
+  if(on('anemone'))for(let i=0;i<20;i++){const x=X(u)+r(-.3,.3),q=z+r(-.26,.26),h=r(.65,1.05);rod([x,.1,q],[x,h,q],.005,'#6b8a50');put('disc',x,h,q,.045,.012,.045,pick(['#f7b9d3','#fbd9e6','#f39cc0']),r(-.6,.6),0,r(-.6,.6));put('ball',x,h+.008,q,.013,.013,.013,'#f2c230')}},
+ liriope(u,z){for(let i=0;i<34;i++)put('leaf',X(u),.02,z,.045,.3,r(.24,.36),pick(['#2f5a30','#437340','#5b8a4d']),-r(.5,1.35),r(0,6.283),0);
+  if(on('liriope'))for(let i=0;i<5;i++)put('ball',X(u)+r(-.08,.08),r(.26,.34),z+r(-.08,.08),.014,.08,.014,'#9a6fd0')},
+ daisy(u,z,y=0,a=.2){for(let i=0;i<60;i++)leaf(X(u)+r(-a,a),y+r(.02,.14),z+r(-a,a)*.8,.08,pick(['#6d9150','#86a866']));
+  if(on('daisy'))for(let i=0;i<26;i++)put('disc',X(u)+r(-a,a)*1.1,y+r(.13,.22),z+r(-a,a)*.9,.02,.008,.02,pick(['#ffffff','#ffffff','#f9c8d6']),r(-.4,.4),0,r(-.4,.4))},
+ narcissus(u,z){if(!on('narcissus'))return;for(let i=0;i<7;i++){const x=X(u)+r(-.16,.16),q=z+r(-.14,.14),h=r(.26,.38);
+  for(let j=0;j<3;j++)put('leaf',x,0,q,.03,.3,h*.95,'#5f9150',-r(1.2,1.5),r(0,6.283),0);rod([x,0,q],[x,h,q],.005,'#6b9a55');put('ball',x,h,q,.035,.025,.035,'#fffbe6');put('ball',x,h+.015,q,.017,.02,.017,'#f5b51e')}}
+};
+function climber(side,a,b,h,cols,flower,fc,n){for(let i=0;i<n;i++){const t=r(a,b),y=h*(1-Math.pow(rnd(),1.7)*.96)+.02,off=r(.04,.15);
+  const p=side==='s'?[X(t),D-off]:side==='w'?[X(W)+off,t]:[X(0)-off,t];
+  if(flower&&i%5===0)put('ball',p[0],y,p[1]+(side==='s'?-.04:0),fc[1],fc[1],fc[1],fc[0]);else leaf(p[0],y,p[1],.1,pick(cols))}}
+const smooth=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+const edge=u=>2.56+.94*smooth(.75,1.95,u); // where gravel meets the border
+
+function pickets(){const cs=['#8a6f52','#7d6a4a','#77704c','#94775a'],q='#6f5a42',wire='#e9e9e4';
+  const side=(k,a,b,h)=>{const n=Math.round((b-a)/.16),st=(b-a)/n,at=(t,y,w,H,c,o=0)=>k==='s'?box(t,y,D+o,w,H,.022,c,'s'):box(k==='e'?-o:W+o,y,t,.022,H,w,c,k);
+    for(let i=0;i<n;i++){const t=a+(i+.5)*st,c=pick(cs);at(t,.05,.095,h-.09,c);at(t,h-.05,.055,.05,c)}
+    for(const y of[.22,h-.3])at((a+b)/2,y,b-a,.07,q,.025);
+    for(let i=0;i<=n*2;i++)at(a+i*st/2,.03,.005,.5,wire,-.03);for(let y=.05;y<.55;y+=.08)at((a+b)/2,y,b-a,.005,wire,-.03);
+    for(const t of[a+.04,b-.04])at(t,0,.09,h+.04,q,.01)};
+  side('s',0,3.98,1.15);side('s',3.98,4.76,1.15);side('s',4.76,W,1.15);side('w',0,D,1.15);side('e',0,2.45,1.8);side('e',2.45,D,1.15)}
+function fence(){if(S.mode==='now')return pickets();const h=S.fence,c=S.mode==='new'?'#e9e6d6':'#8b8478',c2=S.mode==='new'?'#dcd8c4':'#7a7368';
+  const run=(side,a,b)=>{const n=Math.round((b-a)/.115),st=(b-a)/n;
+    for(let i=0;i<n;i++){const t=a+(i+.5)*st;side==='s'?box(t,.04,D,st*.84,h-.04,.022,i%2?c:c2,'s'):box(side==='e'?0:W,.04,t,.022,h-.04,st*.84,i%2?c:c2,side)}
+    for(const y of[.25,h-.22]){side==='s'?box((a+b)/2,y,D+.03,b-a,.07,.03,c2,'s'):box(side==='e'?-.03:W+.03,y,(a+b)/2,.03,.07,b-a,c2,side)}};
+  run('s',0,3.98);run('s',4.76,W);run('e',0,D);run('w',0,D);
+  for(const u of[3.95,4.79])box(u,0,D,.08,h+.08,.08,c2,'s');
+  const gc=S.mode==='new'?'#5f7f63':'#5d574f';for(let i=0;i<6;i++)box(4.06+i*.124,.06,D,.112,h-.1,.03,gc,'s');
+  for(const y of[.25,h-.3])box(4.37,y,D-.025,.72,.08,.03,gc,'s')}
+
+// White-tiled facade, two storeys with a loft window in the gable, read from the site photos.
+const tc=document.createElement('canvas');tc.width=tc.height=128;{const g=tc.getContext('2d');g.fillStyle='#f1efe9';g.fillRect(0,0,128,128);g.strokeStyle='#c9c6be';g.lineWidth=3;for(let i=0;i<4;i++){g.strokeRect(i*32,-4,32,136);if(i<2)g.strokeRect(-4,i*64,136,64)}}
+const tile=new T.CanvasTexture(tc);tile.wrapS=tile.wrapT=T.RepeatWrapping;tile.repeat.set(2,2);tile.encoding=T.sRGBEncoding;tile.anisotropy=8;
+const wall=new T.MeshLambertMaterial({map:tile});
+function pane(u0,u1,y0,y1,n,warm){slab(u0,u1,0,.03,y0,y1,'#f3f3f0');const w=(u1-u0-.05)/n;for(let i=0;i<n;i++){const a=u0+.05+i*w;slab(a,a+w-.05,.03,.04,y0+.05,y1-.05,warm?'#c99a5e':'#66757a');slab(a+w/2-.035,a+w/2-.015,.04,.046,y0+.05,y1-.05,'#e6e6e2')}
+  for(let k=1;k<4;k++){const y=y0+(y1-y0)*k/4;slab(u0+.03,u1-.03,.04,.046,y-.01,y+.01,'#e6e6e2')}}
+function house(){
+  const f=new T.Shape();[[0,0],[5.7,0],[5.7,5.6],[3.7,5.6],[3.7,7.5],[0,8.7]].forEach((p,i)=>i?f.lineTo(X(p[0]),p[1]):f.moveTo(X(p[0]),p[1]));
+  const m=new T.Mesh(new T.ExtrudeGeometry(f,{depth:5.7,bevelEnabled:false}),wall);m.position.z=-5.7;m.castShadow=m.receiveShadow=true;root.add(m);
+  slab(-1.3,0,-5.7,-.12,0,8.5,'#e4e1d8');                                   // neighbour, attached
+  put('box',X(1.8),8.2,-2.8,3.95,.1,6.1,'#cfccc3',0,0,Math.atan2(1.2,3.7));     // gable roof
+  put('box',X(4.72),5.72,-2.7,2.15,.12,6.2,'#6b4348',.05);                     // lower tiled roof
+  slab(3.7,5.8,0,.45,5.4,5.62,'#e4e1d8');
+  slab(0,5.7,0,.95,2.78,3,'#dedad0');                                        // ledge over the patio
+  pane(3.8,5.05,.3,2.45,2,true);pane(.9,2.2,1.2,2.35,2);pane(4.1,4.85,3.75,4.55,2);pane(.9,2.4,3.7,4.95,3);pane(1.1,2.3,6.2,7.1,2);
+  for(const u of[5,3.6]){slab(u-.42,u+.42,.2,.55,3.08,3.95,'#b5b2a8');put('disc',X(u+.08),3.5,.555,.3,.02,.3,'#6f706c',Math.PI/2)}
+  for(let i=0;i<2;i++)rod([X(.35),3+i*2.7,.06],[X(.35),5.7+i*2.6,.06],.05,'#eeece6');
+}
+function around(){const b=(u0,u1,z0,z1,y0,y1,c)=>box((u0+u1)/2,y0,(z0+z1)/2,u1-u0,y1-y0,z1-z0,c,'opp');
+  b(-4,5,D+3.4,D+8,0,6.6,'#d6d8d0');b(-1,2.2,D+3.3,D+3.4,.5,2.3,'#4d5a68');b(-.9,2.1,D+3.28,D+3.3,.6,2.2,'#8fa9b3');b(-4,5.2,D+2.5,D+3.4,2.5,2.62,'#4a525d');b(2.2,3.5,D+3.36,D+3.4,3.9,5.2,'#5f7079');b(-.6,.8,D+3.36,D+3.4,3.9,5.2,'#5f7079');
+  b(-4,7,D+.2,D+8,-.03,-.01,'#b9b9b2');b(-4,5.6,D+1,D+1.08,0,.45,'#b7b6ae');for(let u=-4;u<5.6;u+=.13)b(u,u+.08,D+1.02,D+1.05,.45,1.75,'#5f6876');
+  for(const[u,z,y,a]of[[-1.1,2.6,2.4,1],[-1.2,4.2,2.7,1.05],[-1,3.4,3.9,1]]){rod([X(u),0,z],[X(u),y,z],.06,'#6b5442','nb');crown(X(u),y,z,a,a*1.1,520,.2,['#22402a','#2c5233','#3a6640'],'nb',0)}}
+const EV=['#1f3d24','#2b5030','#386339','#4a7845'];
+function kept(){
+  // Metal arch with the climbing rose, against the east fence
+  const a0=2.35,a1=3.3,m=(a0+a1)/2,w=(a1-a0)/2;for(const u of[.1,.42]){for(const z of[a0,a1])rod([X(u),0,z],[X(u),1.65,z],.013,'#23262b');let q=[X(u),1.65,a0];for(let i=1;i<=10;i++){const t=Math.PI*(1-i/10),n=[X(u),1.65+Math.sin(t)*.5,m+Math.cos(t)*w];rod(q,n,.013,'#23262b');q=n}}
+  for(const z of[a0,a1])for(let y=.3;y<1.7;y+=.27)rod([X(.1),y,z],[X(.42),y,z],.007,'#23262b');
+  for(let i=0;i<(month<3?90:430);i++){const k=rnd(),sd=rnd()<.5?a0:a1,top=k>.45,t=r(0,Math.PI),y=top?1.65+Math.sin(t)*.5:r(.2,1.7),z=top?m+Math.cos(t)*w:sd;const x=X(r(.04,.48)),yy=y+r(-.1,.12),zz=z+r(-.12,.12);
+    if(on('rose')&&i%7===0)put('ball',x,yy,zz,.045,.038,.045,pick(['#ee7f9d','#f6a5b8']));else leaf(x,yy,zz,.09,pick(['#33502a','#4b7336','#668d48']))}
+  // Evergreen mass on the fence beside the gate
+  rod([X(4.9),0,D-.16],[X(4.98),.7,D-.12],.05,'#75624e');for(let i=0;i<620;i++)leaf(X(r(4.84,5.5)),.35+Math.pow(rnd(),.7)*1,D-r(.0,.32),.085,pick(EV));put('ball',X(5.17),.9,D-.14,.3,.42,.12,EV[0]);
+  // Plant shelf on the patio, lamp and camera pole in the side strip
+  for(const z of[.35,1.15])slab(.04,.13,z,z+.07,.3,2.1,'#7c6553');for(const y of[.62,1.05,1.45,1.85])slab(.04,.32,.37,1.2,y,y+.03,'#8a705a');
+  for(const y of[.72,1.12,1.5,1.92])for(const z of[.55,.98]){put('pot',X(.2),y+.03,z,.09,.13,.09,'#b9603f');for(let i=0;i<26;i++)put('leaf',X(.2),y+.1,z,.05,r(-.35,.35),r(.24,.36),pick(['#a9c98a','#7ea95f','#d7e4bd']),r(-.9,.9),r(0,6.283),0)}
+  rod([X(6.05),0,1.35],[X(6.05),2.9,1.35],.03,'#5b636b');slab(5.9,6.1,1.31,1.39,2.85,2.92,'#33373c');
+}
+// Her black wicker chairs and side table
+function wicker(){const c='#2b2c31',t=.85;slab(1.95,2.4,t-.22,t+.22,.62,.68,c);for(const a of[1.98,2.33])for(const b of[-.19,.15])slab(a,a+.04,t+b,t+b+.04,.3,.62,c);
+  for(const[u,d]of[[1.25,-1],[3.05,1]]){slab(u-.3,u+.3,t-.3,t+.3,.4,.7,c);slab(u-.3,u+.3,t-.36,t-.28,.4,1.12,c);for(const a of[-.32,.26])slab(u+a,u+a+.06,t-.34,t+.3,.4,.92,c)}}
+function build(){
+  seed=4321;month=SEASON[S.season][0];const neu=S.mode==='new';
+  if(root){scene.remove(root);root.children.forEach(m=>m.dispose&&m.dispose())}
+  root=new T.Group();batch={};
+  // Ground, house, patio
+  slab(-.15,W+.15,-7.4,D+.15,-.28,-.02,'#b9a58c');slab(-1.45,-.15,-7.4,.05,-.28,-.02,'#b9a58c');
+  slab(0,W,0,D,-.02,0,neu?'#5d4534':'#94795f');
+  house();
+  slab(0,5.7,.0,1.6,0,.285,'#a89f92');
+  slab(0,5.7,0,1.6,.285,.3,'#c9c1b4');
+  for(let i=0;i<4;i++)for(const[a,b]of[[.5,2.1],[2.13,3.75],[3.78,5.25]])slab(a,b,1.61+i*.085,1.685+i*.085,.12,.15,pick(['#a08c74','#94816a','#ab977f']));for(const u of[.52,2.1,3.75,5.2])slab(u,u+.04,1.62,1.93,0,.12,'#86735d');
+  // Side strip, storage, back garden
+  slab(5.7,W,-1.45,0,0,1.95,'#d9d5c8');for(let i=0;i<13;i++)slab(5.74,W-.04,0,.03,.12+i*.14,.21+i*.14,'#eeeadd');slab(5.68,W+.02,-1.47,.06,1.95,2.03,'#e6e2d5');
+  slab(0,W,-7.25,-5.7,-.02,0,'#8c9a5c');slab(5.7,W,-5.7,-1.45,-.02,0,'#b8ad9d');
+  const hedge=(u0,u1,z0,z1)=>{slab(u0,u1,z0,z1,0,1.1,'#365a2b');const n=(u1-u0+z1-z0)*150;for(let i=0;i<n;i++)leaf(X(r(u0,u1)),rnd()<.5?1.1:r(.1,1.1),r(z0,z1),.13,pick(SHR))};
+  hedge(6,W,-7.2,-1.5);hedge(.5,6,-7.2,-7);
+  for(const u of[1.6,4]){rod([X(u),0,-6.4],[X(u),1.4,-6.4],.05,'#7a6350');crown(X(u),1.9,-6.4,.55,.75,420,.13,SHR)}
+  fence();wicker();around();kept();
+  // Kept trees
+  camphor(.6,4.22);camphor(5.68,4.12,-.15);camphor(5.86,2.06,.1);pomegranate(5.28,4.28);
+  // Drain and tap
+  slab(.4,.85,2,2.45,0,.045,'#ddd2c0'); // slab over the drain
+  rod([X(5.8),0,.1],[X(5.8),.55,.1],.016,'#9c8a55');rod([X(5.8),.52,.1],[X(5.8),.5,.22],.014,'#c2a94f');
+  shrub(5.95,1.15,.22,.9,SHR,150,.1);
+  if(!neu){
+    const saw=(u,z)=>put('box',X(u),.03,z,.07,.13,.13,pick(['#a8553c','#b8644a','#97492f','#8a6352']),Math.PI/4+r(-.1,.1),r(-.12,.12),0);
+    for(let z=2.55;z<4;z+=.17)saw(.52+r(-.02,.02),z);for(let z=2.6;z<4.3;z+=.17)saw(5.98-(z-2.6)*.02,z);
+    for(let u=1.4;u<3.4;u+=.17)put('box',X(u),.03,4.25,.13,.13,.07,'#8d7565',0,0,Math.PI/4);
+    put('pot',X(3.72),.13,4.3,.19,.26,.19,'#c06a4c');rod([X(3.72),.2,4.3],[X(3.7),1.05,4.32],.014,'#9c7a58');for(let i=0;i<9;i++)rod([X(3.7),1,4.32],[X(3.7)+r(-.2,.2),r(1.2,1.45),4.32+r(-.15,.15)],.005,'#9c7a58');
+    for(let i=0;i<4;i++)slab(2.75+r(-.02,.02),3.02,4,4.14,.0+i*.06,.055+i*.06,'#b98f78');
+    for(const[u,z]of[[2.2,4.42],[2.9,4.42],[3.3,4.42]])P.liriope(u,z);
+    if(month>3&&month<12)for(let i=0;i<9;i++)put('leaf',X(5.95)+r(-.06,.06),r(.1,.5),.62+r(-.06,.06),.32,.4,.5,pick(['#4d8040','#639a4e']),-r(.7,1.3),r(0,6.283),0);
+    if(month>5&&month<11)for(let i=0;i<4;i++)put('ball',X(5.95)+r(-.1,.1),1+r(0,.15),.62+r(-.08,.08),.05,.08,.05,'#e8482c');
+    for(let i=0;i<7;i++){let a=[X(5.95)+r(-.05,.05),0,.2];for(let k=1;k<7;k++){const b=[X(5.62)+r(-.16,.16),k*.95,.12+r(0,.14)];rod(a,b,.022,'#7d6650');a=b}}
+    for(let i=0;i<70;i++){const a=[X(r(4.6,5.9)),r(5,6),r(0,.55)];rod(a,[a[0]+r(-.6,.6),a[1]+r(-.4,.6),a[2]+r(-.2,.4)],.008,'#8b7560')}
+    if(month>3&&month<12)for(let i=0;i<620;i++){leaf(X(r(4.3,6)),r(5.3,6.3),r(-.6,.7),.14,pick(['#4f7d33','#6f9a3f','#9aab45']));if(i<90)leaf(X(5.65)+r(-.3,.3),r(1.5,5.4),r(.1,.4),.13,'#5b8a42');if(month>5&&month<10&&i<45)put('ball',X(r(4.4,6)),r(5.3,6.3),r(.2,.7),.05,.07,.05,'#ee7a2a')}
+    for(const[u,z,a]of[[.3,.4,.16],[.3,.8,.15],[.35,1.25,.18]]){put('pot',X(u),.3+a,z,a,a*2,a,'#e8e5dd');shrub(u,z,a*1.3,.4,['#4a7a3c','#7fa65a','#b9cd8f'],70,.14,.3+a*1.8)}
+    for(let i=0;i<70;i++)put('disc',X(r(.6,5.9)),.002,r(2.1,4.3),r(.05,.2),.004,r(.04,.14),pick(['#8a7058','#9d8268','#a58a70','#8a7058']));
+    for(const[u,z]of[[1.9,3.5],[2.1,3.62],[1.6,2.8],[3,2.5]])for(let i=0;i<14;i++)put('disc',X(u+r(-.22,.22)),.006,z+r(-.12,.12),r(.03,.08),.006,r(.03,.06),pick(['#8e9a4c','#7d8f45']));
+    for(let i=0;i<170;i++)leaf(X(r(.6,5.9)),.012,r(2,4.5),.06,pick(['#c9a37e','#b6673f','#d8b98a','#a4553c']),'main',.05);
+  }else{
+    // Brick path in running bond
+    for(let j=0;j*.105<2.68;j++)for(let i=-1;i<5;i++){const a=Math.max(3.9,3.9+i*.21+(j%2)*.105),b=Math.min(4.9,3.9+i*.21+(j%2)*.105+.203);if(b-a>.03)slab(a,b,1.9+j*.105,1.9+j*.105+.098,0,.04,pick(['#b0604a','#a3543f','#bd705a','#98503d']))}
+    // Gravel court and its brick edge
+    const sh=new T.Shape();sh.moveTo(0,1.9);sh.lineTo(3.9,1.9);for(let i=30;i>=0;i--)sh.lineTo(i*.13,edge(i*.13));
+    const gm=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshLambertMaterial({color:C('#dccdb0'),side:T.DoubleSide}));
+    gm.rotation.x=Math.PI/2;gm.scale.x=-1;gm.position.set(X(0),.02,0);gm.receiveShadow=true;root.add(gm);
+    for(let i=0;i<1500;i++){const u=r(.03,3.87),z=r(1.92,3.46);if(z<edge(u)-.04&&!(u>.38&&u<.87&&z<2.47))put('ball',X(u),.024,z,.014,.008,.012,pick(['#cbb994','#e9dcc3','#b9a788','#efe6d3']))}
+    for(let u=.05;u<3.86;){const s=(edge(u+.01)-edge(u-.01))/.02,a=Math.atan(s);box(u,0,edge(u),.2,.06,.09,pick(['#b0604a','#a3543f','#bd705a']),'main',a);u+=.207*Math.cos(a)}
+    // Bench, facing the house
+    const bw='#8a6a48';for(let i=0;i<4;i++)box(2.85,.43,3.02+i*.105,1.25,.03,.09,bw);for(let i=0;i<3;i++)box(2.85,.55+i*.13,3.4,1.25,.09,.025,bw);
+    for(const u of[2.27,3.43]){box(u,.02,3.05,.05,.6,.05,bw);box(u,.02,3.4,.05,.88,.05,bw);box(u,.61,3.21,.06,.03,.42,bw)}
+    for(const[u,z,y,s]of[[3.45,1.38,.3,.17],[5.42,1.38,.3,.17],[.62,1.38,.3,.18]]){put('pot',X(u),y+s*.85,z,s,s*1.7,s,'#bb6647');P.daisy(u,z,y+s*1.6,s*1.1)}
+    // Borders
+    [[.5,3.62],[1.32,3.85],[2.2,4.12],[5.72,3.52]].forEach(p=>P.hydrangea(...p));
+    [[3.35,4.15],[5.62,2.85]].forEach(p=>P.rose(...p));
+    [[3.66,3.86],[5.2,3.45],[5.18,2.75],[5.3,2.45]].forEach(p=>P.salvia(...p));
+    [[.82,3.02],[1.02,3.42],[1.78,3.86],[2.62,3.85]].forEach(p=>P.begonia(...p));
+    [[2.78,4.2],[1.05,4.2],[5.3,3.85],[5.95,3.75]].forEach(p=>P.anemone(...p));
+    for(let u=1.2;u<3.75;u+=.3)P.liriope(u,edge(u)+.2);for(let z=2.1;z<4.4;z+=.3)P.liriope(5.05,z);
+    [[.95,2.76],[3.72,4.3],[5.42,2.12]].forEach(p=>P.daisy(...p));
+    [[1.6,4.2],[2.4,3.85],[3,3.86],[1,3.75],[.6,3.2],[5.4,3],[5.35,2.4],[5.4,3.55],[3.5,3.8]].forEach(p=>P.narcissus(...p));
+    [[5.95,.75],[5.95,.42]].forEach(p=>P.liriope(...p));
+    const J=['#28492a','#35603a','#4c7a45'];climber('s',.95,3.85,S.fence,J,on('jasmine'),['#fffdf2',.026],950);climber('w',.1,3.7,S.fence,J,on('jasmine'),['#fffdf2',.026],900);
+    climber('e',3.35,4.4,S.fence,J,on('jasmine'),['#fffdf2',.026],260);
+  }
+  flush();scene.add(root);light();
+}
+// Sun position for Shanghai (31.2° N). The garden faces roughly south-east (145°) by the sketch.
+function light(){
+  const n=SEASON[S.season][1],k=Math.PI/180,dec=23.44*k*Math.sin(2*Math.PI*(284+n)/365),lat=31.2*k,h=(S.hour-12+.1)*15*k;
+  const alt=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(h));
+  const az=Math.atan2(Math.sin(h),Math.cos(h)*Math.sin(lat)-Math.tan(dec)*Math.cos(lat))+Math.PI-145*k;
+  const a=Math.max(alt,.03);sun.position.set(-Math.sin(az)*Math.cos(a)*20,Math.sin(a)*20,Math.cos(az)*Math.cos(a)*20+1);
+  sun.intensity=1.4*smooth(-.02,.35,alt);sun.color.set(alt<.35?'#ffd9a8':'#fff0d8');draw();
+}
+const TAGS={now:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Gate',4.37,1.2,4.6],['Patio',2.2,.35,.8],['Rose arch',.25,1.9,2.8],['Drain',.62,.1,2.2],['Brick edging',.52,.1,3.7],['Wooden step',2.9,.15,1.8],['Evergreen',5.17,1.2,4.5],['Plant shelf',.2,2,.8],['House',2.9,5.4,.1],['Tea tree',5.95,.9,1.1],['Trumpet vine',5.3,5.7,.4],['Canna',5.95,1,.62],['Tap',5.8,.5,.12],['Storage',5.95,1.95,-.8],['Osmanthus',1.6,2.6,-6.4],['Osmanthus',4,2.6,-6.4]],
+ new:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Brick path',4.4,.05,3],['Bench',2.85,.9,3.4],['Patio seating',2.2,.8,.85],['Hydrangea',1.32,.8,3.85],['China rose',3.35,.9,4.15],['Star jasmine',6.15,1.5,2.9],['Rose arch, kept',.25,1.9,2.8],['Hardy begonia',1.78,.5,3.86],['Evergreen, kept',5.17,1.2,4.5],['Gravel',1.9,.05,2.4],['Salvia',5.18,.7,2.75],['Drain, kept clear',.62,.1,2.2],['Liriope edge',5.05,.25,2.4],['House',2.9,5.4,.1]]};
+const v=new T.Vector3();
+function tags(){const box=$('tags');box.textContent='';if(!S.lab)return;const w=stage.clientWidth,h=stage.clientHeight,done=[];
+  for(const[t,u,y,z]of TAGS[S.mode]){v.set(X(u),y,z).project(cam);if(v.z>1||(z<-3&&cam.position.z>0))continue;const e=document.createElement('span');e.textContent=t;box.append(e);
+    const a=e.offsetWidth,b=e.offsetHeight,x=(v.x+1)/2*w-a/2,q=(1-v.y)/2*h-b/2;
+    if(x<4||q<4||x+a>w-4||q+b>h-4||(x+a>w-70&&q+b>h-120)||done.some(d=>x<d[0]+d[2]+4&&d[0]<x+a+4&&q<d[1]+d[3]+3&&d[1]<q+b+3)){e.remove();continue}
+    done.push([x,q,a,b]);e.style.transform=`translate(${x}px,${q}px)`}}
+let queued=0;function draw(){if(!queued)queued=requestAnimationFrame(()=>{queued=0;
+  // The fence between the viewer and the garden turns see-through.
+  const p=cam.position,f=(m,out)=>{m.opacity=out?.16:1;m.depthWrite=!out};f(ghost.s,p.z>D);f(ghost.e,p.x>W/2);f(ghost.w,p.x<-W/2);f(ghost.canopy,p.y>3.4);f(ghost.opp,p.z>D+.3||p.y>5);if(p.z>D+.3||p.y>5)ghost.opp.opacity=0;f(ghost.nb,p.x>W/2||p.y>3.4);if(p.x>W/2||p.y>3.4)ghost.nb.opacity=0;ghost.canopy.opacity=S.view==='top'?0:p.y>3.4?.34:1;
+  R.render(scene,cam);tags()})}
+const VIEW={over:[[5,8.8,14.6],[.2,2.9,.6]],patio:[[X(3.3),1.95,.25],[X(2.7),.55,4.3]],gate:[[X(4.2),1.62,4.45],[X(3.1),1.3,1.2]],top:[[0,12.6,2.35],[0,0,2.3]]};
+function view(){const[p,t]=VIEW[S.view],asp=stage.clientWidth/stage.clientHeight,far=S.view==='over'||S.view==='top';
+  cam.fov=far?36:62;cam.updateProjectionMatrix();const k=far?Math.max(S.view==='top'?.78:1.2,(S.view==='top'?.95:1.2)/asp):1;
+  ctl.target.set(...t);cam.position.set(...p).sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();draw()}
+const SAY={new:'A brick path from gate to patio, deep flower borders and one bench under the camphors.',now:'The garden as measured and photographed in December, shown in season. Positions are approximate.'};
+function ui(){document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
+  $('tree').setAttribute('aria-pressed',S.tree);$('lab').setAttribute('aria-pressed',S.lab);$('hour').value=S.hour;$('fence').value=S.fence;
+  $('hourv').textContent=Math.floor(S.hour)+(S.hour%1?':30':':00');$('fencev').textContent=(+S.fence).toFixed(2)+' m';$('say').textContent=SAY[S.mode];$('fence').disabled=S.mode==='now'}
+document.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;S[k]=b.dataset.v;ui();k==='view'?view():build()});
+$('tree').onclick=()=>{S.tree=!S.tree;ui();build()};$('lab').onclick=()=>{S.lab=!S.lab;ui();draw()};
+$('hour').oninput=e=>{S.hour=+e.target.value;ui();light()};
+let wait=0;$('fence').oninput=e=>{S.fence=+e.target.value;ui();if(!wait)wait=requestAnimationFrame(()=>{wait=0;build()})};
+const zoom=k=>{cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();draw()};$('zin').onclick=()=>zoom(.82);$('zout').onclick=()=>zoom(1.2);
+ctl.addEventListener('change',draw);
+let first=true;const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(first){first=false;view()}draw()});
+ui();build();ro.observe(stage);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
