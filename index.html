@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cottage garden concept</title>
-<meta name="claude:search" content="An interactive 3D model of a small walled villa garden in Shanghai. Switch between the garden as it is now and an English cottage planting concept, change season, time of day and fence height, and orbit the view. Pink and plum page with a hand-rendered landscape design plan, plant palette, flowering calendar and a list of sizes to confirm. Also: garden planner, landscape design mock-up.">
+<meta name="claude:search" content="An interactive 3D model of a small walled villa garden in Shanghai. Click the figure to look around at eye level. Switch between the garden as it is now and an English cottage planting concept, change season, time of day and fence height, and orbit the view. Pink and plum page with a hand-rendered landscape design plan, plant palette, flowering calendar and a list of sizes to confirm. Also: garden planner, landscape design mock-up.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gloock&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6cdd4,#2b1127);--ink:light-dark(#3a1432,#fbe3e6);--card:light-dark(#fff6f4,#40203a);--deep:light-dark(#3a1432,#f6cdd4);--on:light-dark(#fff6f4,#2b1127);--line:light-dark(#3a143255,#fbe3e655)}
@@ -26,6 +26,8 @@ header{padding-top:22px}
 #stage:active{cursor:grabbing}
 #stage canvas{display:block;width:100%;height:100%}
 #tags span{position:absolute;left:0;top:0;padding:2px 9px;border-radius:99px;background:var(--card);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#tags button{position:absolute;left:0;top:0;min-height:36px;padding:4px 14px;border-radius:99px;background:var(--deep);color:var(--on);font-size:14px;white-space:nowrap}
+#look{position:absolute;left:16px;right:76px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px}#look[hidden]{display:none}
 #msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px}
 #zoom{position:absolute;right:16px;bottom:12px;display:grid;gap:6px}
 button{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:10px;min-height:44px;min-width:44px;padding:8px 14px;cursor:pointer}
@@ -43,11 +45,12 @@ input[type=range]{width:190px;height:44px;margin:0;accent-color:var(--deep);disp
 <p><a href="#plan">Go to the landscape design plan</a></p>
 </header>
 <div id="stage" role="img" aria-label="3D model of the garden. Drag to turn it."><div id="msg">Loading the 3D garden…</div><div id="tags"></div>
+<div id="look" hidden><button id="tl">Turn left</button><button id="tr">Turn right</button><button id="tb0">Back to overview</button></div>
 <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
 <div class="w" id="bar">
 <fieldset><legend>Garden</legend><div data-k="mode"><button data-v="now">As it is now</button><button data-v="new">Cottage concept</button></div></fieldset>
 <fieldset><legend>Patio, in the concept</legend><div data-k="patio"><button data-v="open">Open</button><button data-v="vine">Trumpet vine pergola</button><button data-v="jas">Star jasmine pergola</button></div></fieldset>
-<fieldset><legend>View</legend><div data-k="view"><button data-v="over">Overview</button><button data-v="patio">From patio</button><button data-v="gate">From gate</button><button data-v="top">Plan</button></div></fieldset>
+<fieldset><legend>View</legend><div data-k="view"><button data-v="over">Overview</button><button data-v="patio">From patio</button><button data-v="gate">From gate</button><button data-v="top">Plan</button><button data-v="her">Her view</button></div></fieldset>
 <fieldset><legend>Season, with flowers and sun to match</legend><div data-k="season"><button data-v="spring">Spring</button><button data-v="summer">Summer</button><button data-v="autumn">Autumn</button><button data-v="winter">Winter</button></div></fieldset>
 <div><label for="hour">Time of day: <b id="hourv"></b></label><input type="range" id="hour" min="7" max="17" step="0.5"></div>
 <div><label for="fence">New fence height: <b id="fencev"></b></label><input type="range" id="fence" min="1" max="2.2" step="0.05"></div>
@@ -260,7 +263,7 @@ leafG.setIndex([0,1,2,0,2,3]);leafG.computeVertexNormals();
 const G={leaf:leafG,ball:new T.IcosahedronGeometry(1,1),box:new T.BoxGeometry(1,1,1),rod:new T.CylinderGeometry(.75,1,1,8),disc:new T.CylinderGeometry(1,1,1,28),pot:new T.CylinderGeometry(1,.7,1,18)};
 const M=new T.MeshLambertMaterial({side:T.DoubleSide}),HID=new T.MeshLambertMaterial({side:T.DoubleSide,colorWrite:false,depthWrite:false});
 const ghost={};['s','e','w'].forEach(k=>ghost[k]=new T.MeshLambertMaterial({transparent:true}));['opp','nb'].forEach(k=>ghost[k]=new T.MeshLambertMaterial({transparent:true,side:T.DoubleSide}));ghost.canopy=new T.MeshLambertMaterial({transparent:true,side:T.DoubleSide});
-let root,batch;const o=new T.Object3D();
+let root,batch,hit;const o=new T.Object3D();
 // Every object is a scaled primitive, drawn in batches.
 function put(kind,x,y,z,sx,sy,sz,color,rx=0,ry=0,rz=0,layer='main'){
   o.position.set(x,y,z);o.rotation.set(rx,ry,rz,'YXZ');o.scale.set(sx,sy,sz);o.updateMatrix();
@@ -272,7 +275,7 @@ function flush(){
   for(const k in batch){const[l,g]=k.split('|'),a=batch[k];
     const m=new T.InstancedMesh(G[g],l==='hidden'?HID:ghost[l]||M,a.length);
     a.forEach((v,i)=>{m.setMatrixAt(i,v[0]);m.setColorAt(i,v[1])});
-    m.castShadow=true;m.receiveShadow=l!=='hidden';m.frustumCulled=false;root.add(m)}
+    m.userData.l=l;m.castShadow=true;m.receiveShadow=l!=='hidden';m.frustumCulled=false;root.add(m)}
 }
 const leaf=(x,y,z,s,c,layer,up=.4)=>put('leaf',x,y,z,s*r(.7,1.1),s,s,c,-r(-.5,1)*up*2,r(0,6.3),r(-.5,.5),layer);
 function rod(a,b,w,c,layer){const v=new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]),L=v.length();
@@ -372,6 +375,18 @@ function pergola(){const c='#96683f',c2='#a87849',v=S.patio==='vine',a=.42,b=5.5
   for(let i=0;i<130;i++)leaf(X(r(5.45,5.75)),r(.6,2.6),r(1.1,1.55),.12,pick(cols));
   if(v&&month>5&&month<10)for(let i=0;i<46;i++){const x=X(r(.3,5.6)),y=rnd()<.6?r(2.35,2.7):r(2.8,2.98),z=r(1.45,2.18);for(let j=0;j<4;j++){const dx=r(-.07,.07),dy=r(-.05,.05);put('ball',x+dx,y+dy,z+r(-.03,.03),.028,.028,.06,'#e8602c');put('ball',x+dx,y+dy-.01,z+.06,.05,.045,.018,pick(['#f58148','#f79a5e','#ee6d38']))}}
   if(!v&&on('jasmine'))for(let i=0;i<420;i++)put('ball',X(r(.2,5.7)),rnd()<.5?r(2.3,2.7):r(2.8,2.97),r(1.35,2.16),.026,.022,.026,'#fffdf2')}
+// The garden's owner, as a simple stylised figure 1.5 m tall, holding a cup of tea
+const HER={u:3.05,z:2.45,eye:1.38};
+function figure(){const x=X(HER.u),z=HER.z,L='fig',sk='#e2b592',bl='#3d5c9c',bd='#334f8a',tr='#3a3740',hr='#241d1c',K=.923; // drawn at 1.625 m, scaled to 1.5 m
+  const b=(dx,y,dz,a,h,d,c)=>put('ball',x+dx*K,y*K,z+dz*K,a*K,h*K,d*K,c,0,0,0,L),c=(dx,y,dz,a,h,d,k)=>put('rod',x+dx*K,y*K,z+dz*K,a*K,h*K,d*K,k,0,0,0,L),r2=(p,q,w,k)=>rod([x+p[0]*K,p[1]*K,z+p[2]*K],[x+q[0]*K,q[1]*K,z+q[2]*K],w*K,k,L);
+  for(const d of[-1,1]){b(d*.085,.055,.035,.055,.04,.12,'#8d8a63');c(d*.085,.4,0,.085,.72,.09,tr);
+    r2([d*.17,1.27,0],[d*.235,1.03,.06],.062,bl);b(d*.235,1.03,.06,.055,.055,.055,bl);r2([d*.235,1.03,.06],[d*.085,1.12,.235],.052,bd);b(d*.055,1.135,.262,.026,.045,.04,sk);b(d*.03,1.12,.298,.03,.012,.014,sk);b(d*.165,1.27,0,.075,.07,.075,bl)}
+  c(0,.99,0,.235,.62,.155,bl);b(0,1.29,0,.175,.07,.105,bl);for(let i=-3;i<4;i++)if(i)put('box',x+i*.05*K,.86*K,z+(.128-Math.abs(i)*.012)*K,.006,.3,.006,'#7f97c9',0,0,0,L);
+  // Porcelain tea cup with a blue band, held in both hands
+  const cup=(y,a,hh,k,g='pot')=>put(g,x,y*K,z+.265*K,a*K,hh*K,a*K,k,0,0,0,L);cup(1.155,.05,.085,'#fbfaf5');cup(1.178,.0505,.014,'#3f68b0');cup(1.112,.03,.012,'#f1efe6','disc');cup(1.199,.044,.004,'#b9772f','disc');
+  c(0,1.36,0,.05,.12,.05,sk);b(0,1.475,.012,.1,.12,.1,sk);
+  b(0,1.52,-.022,.118,.105,.112,hr);for(const d of[-1,1])b(d*.092,1.45,-.012,.036,.105,.075,hr);b(0,1.45,-.06,.1,.11,.06,hr);b(.03,1.565,.062,.075,.03,.045,hr);b(-.05,1.56,.06,.05,.032,.045,hr);
+  for(const d of[-1,1])b(d*.036,1.482,.105,.011,.013,.007,'#2a2020');b(0,1.455,.112,.012,.016,.012,'#d9a581');b(0,1.425,.1,.026,.007,.01,'#b5655a')}
 const EV=['#1f3d24','#2b5030','#386339','#4a7845'];
 function kept(){
   // Metal arch with the climbing rose, against the east fence
@@ -448,7 +463,9 @@ function build(){
     const J=['#28492a','#35603a','#4c7a45'];climber('s',.95,3.85,S.fence,J,on('jasmine'),['#fffdf2',.026],950);climber('w',.1,3.7,S.fence,J,on('jasmine'),['#fffdf2',.026],900);
     climber('e',3.35,4.4,S.fence,J,on('jasmine'),['#fffdf2',.026],260);
   }
-  flush();scene.add(root);light();
+  figure();flush();
+  hit=new T.Mesh(new T.CylinderGeometry(.34,.34,1.65,10),HID);hit.position.set(X(HER.u),.82,HER.z);root.add(hit);
+  scene.add(root);light();
 }
 // Sun position for Shanghai (31.2° N). The garden faces roughly south-east (145°) by the sketch.
 function light(){
@@ -461,28 +478,45 @@ function light(){
 const TAGS={now:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Gate',4.37,1.2,4.6],['Patio',2.2,.35,.8],['Rose arch',.25,1.9,2.8],['Drain',.62,.1,2.2],['Brick edging',.52,.1,3.7],['Wooden step',2.9,.15,1.8],['Evergreen',5.17,1.2,4.5],['Plant shelf',.2,2,.8],['House',2.9,5.4,.1],['Tea tree',5.95,.9,1.1],['Trumpet vine',5.3,5.7,.4],['Canna',5.95,1,.62],['Tap',5.8,.5,.12],['Storage',5.95,1.95,-.8],['Osmanthus',1.6,2.6,-6.4],['Osmanthus',4,2.6,-6.4]],
  new:[['Camphor',.6,1.9,4.2],['Camphor',5.68,1.9,4.1],['Camphor',5.92,2.1,2],['Pomegranate',5.28,1.6,4.3],['Brick path',4.4,.05,3],['Bench',2.85,.9,3.4],['Patio seating',2.2,.8,.85],['Pergola',2.9,2.6,1.6],['Hydrangea',1.32,.8,3.85],['China rose',3.35,.9,4.15],['Star jasmine',6.15,1.5,2.9],['Rose arch, kept',.25,1.9,2.8],['Hardy begonia',1.78,.5,3.86],['Evergreen, kept',5.17,1.2,4.5],['Gravel',1.9,.05,2.4],['Salvia',5.18,.7,2.75],['Drain, kept clear',.62,.1,2.2],['Liriope edge',5.05,.25,2.4],['House',2.9,5.4,.1]]};
 const v=new T.Vector3();
-function tags(){const box=$('tags');box.textContent='';if(!S.lab)return;const w=stage.clientWidth,h=stage.clientHeight,done=[];
-  for(const[t,u,y,z]of TAGS[S.mode]){if(t==='Pergola'&&S.patio==='open')continue;v.set(X(u),y,z).project(cam);if(v.z>1||(z<-3&&cam.position.z>0))continue;const e=document.createElement('span');e.textContent=t;box.append(e);
-    const a=e.offsetWidth,b=e.offsetHeight,x=(v.x+1)/2*w-a/2,q=(1-v.y)/2*h-b/2;
-    if(x<4||q<4||x+a>w-4||q+b>h-4||(x+a>w-70&&q+b>h-120)||done.some(d=>x<d[0]+d[2]+4&&d[0]<x+a+4&&q<d[1]+d[3]+3&&d[1]<q+b+3)){e.remove();continue}
+function tags(){const box=$('tags');box.textContent='';const w=stage.clientWidth,h=stage.clientHeight,done=[],her=S.view==='her';
+  if(!her){const q=y=>{v.set(X(HER.u),y,HER.z).project(cam);return[(v.x+1)/2*w,(1-v.y)/2*h]},A=q(1.5),B=q(.05),k=Math.abs(B[1]-A[1])*.16;if(v.z<1)done.push([A[0]-k,A[1],k*2,B[1]-A[1]])} // keep labels off the figure
+  for(const[t,u,y,z]of [['See her view',HER.u,1.62,HER.z],...(S.lab?TAGS[S.mode]:[])]){const me=t==='See her view';if(me&&her)continue;if(her&&Math.hypot(u-HER.u,z-HER.z)<.8)continue;if(t==='Pergola'&&S.patio==='open')continue;v.set(X(u),y,z).project(cam);if(v.z>1||(z<-3&&cam.position.z>0))continue;const e=document.createElement(me?'button':'span');e.textContent=t;if(me)e.onclick=()=>go('her');box.append(e);
+    const a=e.offsetWidth,b=e.offsetHeight,x=(v.x+1)/2*w-a/2,q=(1-v.y)/2*h-(me?b:b/2);
+    if(x<4||q<4||x+a>w-4||q+b>h-4||(x+a>w-70&&q+b>h-120)||!me&&done.some(d=>x<d[0]+d[2]+4&&d[0]<x+a+4&&q<d[1]+d[3]+3&&d[1]<q+b+3)){e.remove();continue}
     done.push([x,q,a,b]);e.style.transform=`translate(${x}px,${q}px)`}}
 let queued=0;function draw(){if(!queued)queued=requestAnimationFrame(()=>{queued=0;
   // The fence between the viewer and the garden turns see-through.
   const p=cam.position,f=(m,out)=>{m.opacity=out?.16:1;m.depthWrite=!out};f(ghost.s,p.z>D);f(ghost.e,p.x>W/2);f(ghost.w,p.x<-W/2);f(ghost.canopy,p.y>3.4);f(ghost.opp,p.z>D+.3||p.y>5);if(p.z>D+.3||p.y>5)ghost.opp.opacity=0;f(ghost.nb,p.x>W/2||p.y>3.4);if(p.x>W/2||p.y>3.4)ghost.nb.opacity=0;ghost.canopy.opacity=S.view==='top'?0:p.y>3.4?.34:1;
+  root.children.forEach(m=>{if(m.userData.l==='fig')m.visible=S.view!=='her'});
   R.render(scene,cam);tags()})}
 const VIEW={over:[[5,8.8,14.6],[.2,2.9,.6]],patio:[[X(3.3),1.95,.25],[X(2.7),.55,4.3]],gate:[[X(4.2),1.62,4.45],[X(3.1),1.3,1.2]],top:[[0,12.6,2.35],[0,0,2.3]]};
-function view(){const[p,t]=VIEW[S.view],asp=stage.clientWidth/stage.clientHeight,far=S.view==='over'||S.view==='top';
+// Her view: the camera sits at eye level and turns on the spot
+function herView(){const e=new T.Vector3(X(HER.u),HER.eye,HER.z);cam.fov=stage.clientWidth<stage.clientHeight*1.1?78:66;cam.updateProjectionMatrix();
+  ctl.minDistance=.01;ctl.maxPolarAngle=2.5;ctl.minPolarAngle=.7;ctl.rotateSpeed=-.45;ctl.enablePan=ctl.enableZoom=false;
+  cam.position.copy(e);ctl.target.set(e.x,e.y+.001,e.z-.02);ctl.update();draw()}
+function go(v){S.view=v;ui();view()}
+let turning=0;function turn(a){cancelAnimationFrame(turning);const n=matchMedia('(prefers-reduced-motion:reduce)').matches?1:22,ax=new T.Vector3(0,1,0);let i=0;
+  const step=()=>{cam.position.sub(ctl.target).applyAxisAngle(ax,a/n).add(ctl.target);ctl.update();draw();if(++i<n)turning=requestAnimationFrame(step)};step()}
+$('tl').onclick=()=>turn(Math.PI/4);$('tr').onclick=()=>turn(-Math.PI/4);$('tb0').onclick=()=>go('over');
+// Clicking the figure (a press without a drag) steps into her view
+const ray=new T.Raycaster(),onHer=e=>{if(!hit||S.view==='her'||e.target!==R.domElement)return false;const b=R.domElement.getBoundingClientRect();
+  ray.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);return ray.intersectObject(hit).length>0};
+let press=null;stage.addEventListener('pointerdown',e=>{press=[e.clientX,e.clientY]},true);
+stage.addEventListener('pointerup',e=>{if(press&&Math.hypot(e.clientX-press[0],e.clientY-press[1])<6&&onHer(e))go('her');press=null},true);
+stage.addEventListener('pointermove',e=>{if(!e.buttons)R.domElement.style.cursor=onHer(e)?'pointer':''});
+function view(){if(S.view==='her')return herView();cancelAnimationFrame(turning);ctl.minDistance=.3;ctl.maxPolarAngle=1.52;ctl.minPolarAngle=0;ctl.rotateSpeed=1;ctl.enablePan=ctl.enableZoom=true;
+  const[p,t]=VIEW[S.view],asp=stage.clientWidth/stage.clientHeight,far=S.view==='over'||S.view==='top';
   cam.fov=far?36:62;cam.updateProjectionMatrix();const k=far?Math.max(S.view==='top'?.78:1.2,(S.view==='top'?.95:1.2)/asp):1;
   ctl.target.set(...t);cam.position.set(...p).sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();draw()}
 const SAY={new:'A brick path from gate to patio, deep flower borders and one bench under the camphors.',now:'The garden as measured and photographed in December, shown in season. Positions are approximate.'};
 function ui(){document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
   $('tree').setAttribute('aria-pressed',S.tree);$('lab').setAttribute('aria-pressed',S.lab);$('hour').value=S.hour;$('fence').value=S.fence;
-  $('hourv').textContent=Math.floor(S.hour)+(S.hour%1?':30':':00');$('fencev').textContent=(+S.fence).toFixed(2)+' m';$('say').textContent=SAY[S.mode];$('fence').disabled=S.mode==='now';document.querySelectorAll('[data-k=patio] button').forEach(b=>b.disabled=S.mode==='now')}
+  $('hourv').textContent=Math.floor(S.hour)+(S.hour%1?':30':':00');$('fencev').textContent=(+S.fence).toFixed(2)+' m';$('look').hidden=S.view!=='her';$('say').textContent=S.view==='her'?'You are standing where she is. Drag to look around, or use the turn buttons.':SAY[S.mode];$('fence').disabled=S.mode==='now';document.querySelectorAll('[data-k=patio] button').forEach(b=>b.disabled=S.mode==='now')}
 document.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;S[k]=b.dataset.v;ui();if(k==='patio')drawPlan();k==='view'?view():build()});
 $('tree').onclick=()=>{S.tree=!S.tree;ui();build()};$('lab').onclick=()=>{S.lab=!S.lab;ui();draw()};
 $('hour').oninput=e=>{S.hour=+e.target.value;ui();light()};
 let wait=0;$('fence').oninput=e=>{S.fence=+e.target.value;ui();if(!wait)wait=requestAnimationFrame(()=>{wait=0;build()})};
-const zoom=k=>{cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();draw()};$('zin').onclick=()=>zoom(.82);$('zout').onclick=()=>zoom(1.2);
+const zoom=k=>{if(S.view==='her'){cam.fov=Math.min(85,Math.max(28,cam.fov*k));cam.updateProjectionMatrix();return draw()}cam.position.sub(ctl.target).multiplyScalar(k).add(ctl.target);ctl.update();draw()};$('zin').onclick=()=>zoom(.82);$('zout').onclick=()=>zoom(1.2);
 ctl.addEventListener('change',draw);
 let first=true;const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(first){first=false;view()}draw()});
 ui();build();ro.observe(stage);
