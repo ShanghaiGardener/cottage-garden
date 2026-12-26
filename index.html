@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cottage garden concept</title>
-<meta name="claude:search" content="An interactive 3D model of a small walled villa garden in Shanghai. Switch between the garden as it is now and an English cottage planting concept, change season, time of day and fence height, and orbit the view. Pink and plum page with a flowering calendar and a list of sizes to confirm. Also: garden planner, landscape design mock-up.">
+<meta name="claude:search" content="An interactive 3D model of a small walled villa garden in Shanghai. Switch between the garden as it is now and an English cottage planting concept, change season, time of day and fence height, and orbit the view. Pink and plum page with a hand-rendered landscape design plan, plant palette, flowering calendar and a list of sizes to confirm. Also: garden planner, landscape design mock-up.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gloock&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6cdd4,#2b1127);--ink:light-dark(#3a1432,#fbe3e6);--card:light-dark(#fff6f4,#40203a);--deep:light-dark(#3a1432,#f6cdd4);--on:light-dark(#fff6f4,#2b1127);--line:light-dark(#3a143255,#fbe3e655)}
@@ -40,6 +40,7 @@ input[type=range]{width:190px;height:44px;margin:0;accent-color:var(--deep);disp
 <header class="w">
 <h1>Cottage garden concept</h1>
 <p id="say">A brick path from gate to patio, deep flower borders and one bench under the camphors.</p>
+<p><a href="#plan">Go to the landscape design plan</a></p>
 </header>
 <div id="stage" role="img" aria-label="3D model of the garden. Drag to turn it."><div id="msg">Loading the 3D garden…</div><div id="tags"></div>
 <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
@@ -64,6 +65,36 @@ input[type=range]{width:190px;height:44px;margin:0;accent-color:var(--deep);disp
 #check .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 44px;margin-top:14px}
 #check h3{margin:0 0 4px;font-size:18px}#check ul{margin:0;padding-left:1.1em}#check li{margin:5px 0}
 </style>
+<style>
+#plan{padding-block:clamp(32px,5vw,60px)}
+#sheet{background:#fff;color:#1d1d1b;border:2px solid #1d1d1b;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 312px}
+#draw{overflow-x:auto}
+#draw svg{display:block;width:100%;min-width:680px;height:auto}
+#pal{grid-column:2;grid-row:1/3;border-left:2px solid #1d1d1b;padding:14px 14px 10px}#mat{padding:0 16px 14px}
+#sheet h3{margin:0 0 8px;font-size:18px;text-transform:uppercase;border-bottom:1.5px solid #1d1d1b;padding-bottom:3px}
+#sheet .p,#sheet .m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;font-size:13px;line-height:1.25;text-align:center}
+#sheet .m{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+#pal svg{display:block;margin:auto;width:100%;height:74px}#mat svg{display:block;width:100%;height:58px;margin-bottom:4px}
+#pal b,#pal i{display:block}
+#pal .n{display:inline-block;min-width:20px;border:1.3px solid #1d1d1b;border-radius:99px;font-size:13px;line-height:17px;margin-right:4px}
+#tb{grid-column:1/-1;border-top:2px solid #1d1d1b;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) auto auto;font-size:14px}
+#tb>*{padding:10px 14px;border-left:1.5px solid #1d1d1b}#tb>:first-child{border:0;font-size:clamp(20px,2.3vw,28px);line-height:1.1;text-transform:uppercase;align-self:center}
+#tb b{display:block}
+@media(max-width:960px){#sheet{grid-template-columns:minmax(0,1fr)}#pal{grid-column:1;grid-row:auto;border-left:0;border-top:2px solid #1d1d1b}#sheet .p{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}#tb{grid-template-columns:repeat(2,minmax(0,1fr))}#tb>:first-child{grid-column:1/-1}#tb>*{border-left:0;border-top:1px solid #1d1d1b}}
+header a{color:inherit;font-weight:600}
+</style>
+<section id="plan"><div class="w">
+<h2>Landscape design plan</h2>
+<p>The concept seen from directly above, with the house at the top and the gate at the bottom. Numbers on the drawing match the plant palette. The patio follows the pergola choice above.</p>
+<div id="sheet">
+<div id="draw" tabindex="0" role="img" aria-label="Plan drawing of the garden: patio and pergola by the house, brick path to the gate, gravel court with a bench, and planted borders along the fences"></div>
+<div id="pal"><h3>Plant palette</h3><div class="p"></div></div>
+<div id="mat"><h3>Materials</h3><div class="m"></div></div>
+<div id="tb"><div>Garden design plan</div><div><b>Designed by</b>Terra Cotta Garden</div><div><b>Project</b>Private villa garden, Shanghai</div><div><b>Status</b>Concept for discussion, not for construction</div><div><b>Date</b>December 2026</div><div><b>Sheet</b>L-01</div></div>
+</div>
+<p>Drawn from the site sketch and photos. Check positions and plant quantities on site before ordering.</p>
+</div></section>
+
 <section id="plants"><div class="w">
 <h2>Nine plants, repeated, for flowers most of the year</h2>
 <p>The cottage look comes from soft, overlapping drifts. These are chosen for Shanghai’s humid summers and the shade from the camphors and nearby houses, in place of English classics such as delphiniums, lupins and English lavender, which tend to fail in the heat and wet.</p>
@@ -90,7 +121,7 @@ const PLANTS=[
  ['jasmine','Star jasmine','Evergreen climber that covers the fence. Scented, copes with shade, one trim a year.',[4,5],'#fffdf2'],
  ['rose','China rose','Tough, repeat-flowering roses for the lighter spots by the path. The existing climbing rose stays on its arch.',[4,5,6,7,8,9,10,11],'#ee7f9d'],
  ['hydrangea','Hydrangea','Big summer heads in the part shade by the camphors. The thirstiest plant here in July and August.',[5,6,7],'#8fa3ee'],
- ['salvia','Salvia ‘Mystic Spires’','Heat-proof blue spikes that stand in for lavender and delphinium. Needs the lighter, street side of the garden.',[5,6,7,8,9,10,11],'#5a49c8'],
+ ['salvia','Salvia ‘Mystic Spires’','Heat-proof blue spikes that stand in for lavender and delphinium. Needs the lighter, laneway side of the garden.',[5,6,7,8,9,10,11],'#5a49c8'],
  ['begonia','Hardy begonia','Begonia grandis, a Chinese native with soft pink flowers for real shade. A gentler cousin of the red begonias in her pots.',[7,8,9,10],'#f49ab5'],
  ['anemone','Japanese anemone','Tall, airy autumn flowers for part shade. Can spread, so thin it every few years.',[9,10],'#f7b9d3'],
  ['daisy','Mexican fleabane','Small daisies that soften the edges, pots and steps.',[4,5,6,9,10,11],'#ffffff'],
@@ -100,7 +131,110 @@ $('list').innerHTML=PLANTS.map(p=>`<div class="pl"><div><b>${p[1]}</b><p>${p[2]}
 
 const SEASON={spring:[4,115],summer:[6,172],autumn:[10,283],winter:[2,46]};
 const S={mode:'new',view:'over',season:'summer',hour:10,fence:1.65,patio:'vine',tree:true,lab:true};
-const boot=d=>{Object.assign(S,d||{});try{start()}catch(e){console.error(e);$('msg').hidden=false;$('msg').textContent='The 3D view needs WebGL and could not start here. Try a recent version of Chrome, Edge or Safari.'}};
+// Border planting, shared by the 3D model and the plan: [metres from the east fence, metres from the house].
+const smooth=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+const edge=u=>2.56+.94*smooth(.75,1.95,u); // where gravel meets the border
+const BEDS={hydrangea:[[.5,3.62],[1.32,3.85],[2.2,4.12],[5.72,3.52]],rose:[[3.35,4.15],[5.62,2.85]],salvia:[[3.66,3.86],[5.2,3.45],[5.18,2.75],[5.3,2.45]],
+ begonia:[[.82,3.02],[1.02,3.42],[1.78,3.86],[2.62,3.85]],anemone:[[2.78,4.2],[1.05,4.2],[5.3,3.85],[5.95,3.75]],liriope:[[5.95,.75],[5.95,.42]],daisy:[[.95,2.76],[3.72,4.3],[5.42,2.12]],
+ narcissus:[[1.6,4.2],[2.4,3.85],[3,3.86],[1,3.75],[.6,3.2],[5.4,3],[5.35,2.4],[5.4,3.55],[3.5,3.8]]};
+for(let u=1.2;u<3.75;u+=.3)BEDS.liriope.push([u,edge(u)+.2]);for(let z=2.1;z<4.4;z+=.3)BEDS.liriope.push([5.05,z]);
+
+// ---------- Hand-rendered plan sheet ----------
+let ps=7;const pr=(a=0,b=1)=>{ps=(ps*16807)%2147483647;return a+(b-a)*ps/2147483647},pk=a=>a[Math.floor(pr()*a.length)],f1=n=>n.toFixed(1);
+const INK='#2a2c26';
+// A scalloped, cloud-like outline
+function blob(x,y,r,n,j=.1){const p=[];for(let i=0;i<n;i++){const t=i/n*6.283,k=r*pr(1-j,1+j);p.push([x+Math.cos(t)*k,y+Math.sin(t)*k])}
+  return 'M'+p.map((a,i)=>{const b=p[(i+1)%n],c=Math.hypot(b[0]-a[0],b[1]-a[1])*pr(.52,.64);return (i?'':f1(a[0])+' '+f1(a[1]))+`A${f1(c)} ${f1(c)} 0 0 1 ${f1(b[0])} ${f1(b[1])}`}).join('')+'Z'}
+const dot=(x,y,r,c,s='')=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}"${s}/>`;
+// One plant from above: shadow, wash, lit side, ink leaf marks, flowers
+function sym(x,y,r,g,fl){let s=`<path d="${blob(x+r*.13,y+r*.16,r,9)}" fill="#2f3a2a" opacity=".28"/><path d="${blob(x,y,r,Math.max(8,Math.round(r/2.6)),.07)}" fill="${g[0]}" stroke="${INK}" stroke-width=".9"/>`;
+  for(let i=0;i<5;i++){const t=pr(2.4,5.4),k=pr(.1,.5)*r;s+=`<path d="${blob(x+Math.cos(t)*k,y+Math.sin(t)*k,r*pr(.25,.45),7)}" fill="${g[1+i%2]}" opacity=".75"/>`}
+  for(let i=0;i<r*.9;i++){const t=pr(0,6.28),k=Math.sqrt(pr())*r*.88,a=x+Math.cos(t)*k,b=y+Math.sin(t)*k,q=pr(1.6,3.2);s+=`<path d="M${f1(a-q)} ${f1(b)}q${f1(q)} ${f1(-q*1.3)} ${f1(2*q)} 0" fill="none" stroke="${INK}" stroke-width=".55" opacity=".6"/>`}
+  if(fl)for(let i=0;i<fl[1];i++){const t=pr(0,6.28),k=Math.sqrt(pr())*r*.82;s+=dot(x+Math.cos(t)*k,y+Math.sin(t)*k,fl[2]*pr(.8,1.2),pk(fl[0]),` stroke="${INK}" stroke-width=".4"`)}return s}
+const tuft=(x,y,r,cs)=>{let s='';for(let i=0;i<17;i++){const t=i/17*6.283+pr(-.15,.15),k=r*pr(.75,1.1),b=t+.35;s+=`<path d="M${f1(x)} ${f1(y)}Q${f1(x+Math.cos(b)*k*.6)} ${f1(y+Math.sin(b)*k*.6)} ${f1(x+Math.cos(t)*k)} ${f1(y+Math.sin(t)*k)}" fill="none" stroke="${pk(cs)}" stroke-width="2.1" stroke-linecap="round"/>`}return s};
+const GR={hydrangea:['#7fa05c','#a6c07c','#8fb070'],rose:['#6f9355','#98b577','#83a566'],salvia:['#93aa74','#b3c596','#a2b886'],begonia:['#86a45f','#adc182','#b49a7c'],anemone:['#8aa965','#b2c88c','#9db97a'],daisy:['#a3b981','#c3d3a5','#b2c691'],ever:['#4f7550','#74966a','#5f8559'],pom:['#93ad54','#bacb7c','#a6bc68'],jas:['#5e8459','#86a673','#72955f'],vine:['#7ba254','#a5c077','#8fb164']};
+const FL={hydrangea:[['#9fb0ee','#b9a3e2','#8fa3ee'],13,6.4],rose:[['#ee8aa5','#f6b0c0'],10,4.4],salvia:[['#6456cb','#7c70dc'],22,2.6],begonia:[['#f4a3bc','#f8c0d0'],14,2.6],anemone:[['#f7bfd6','#fde4ed'],10,3.6],daisy:[['#ffffff','#fbe3ea'],18,2]};
+const RAD={hydrangea:.41,rose:.32,salvia:.25,begonia:.26,anemone:.29,daisy:.22};
+const PAL=[['jasmine','Star jasmine','Trachelospermum jasminoides','5'],['rose','China rose','Rosa chinensis'],['hydrangea','Hydrangea','Hydrangea macrophylla'],['salvia','Salvia','Salvia ‘Mystic Spires Blue’'],['begonia','Hardy begonia','Begonia grandis'],['anemone','Japanese anemone','Anemone hupehensis'],['daisy','Mexican fleabane','Erigeron karvinskianus','6, 3 in pots'],['liriope','Liriope','Liriope muscari'],['narcissus','Tazetta narcissus','Narcissus tazetta','9 clumps'],['camphor','Camphor, existing','Cinnamomum camphora','3'],['pom','Pomegranate, existing','Punica granatum','1']];
+const num=k=>PAL.findIndex(p=>p[0]===k)+1;
+
+function icon(k){ps=99+num(k)*37;let s='';const st=(x,y,X,Y,c='#5f8048',w=1.4)=>`<path d="M${f1(x)} ${f1(y)}Q${f1((x+X)/2+pr(-4,4))} ${f1((y+Y)/2)} ${f1(X)} ${f1(Y)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const petals=(x,y,r,n,c,m)=>{let q='';for(let i=0;i<n;i++){const t=i/n*6.283;q+=`<ellipse cx="${f1(x+Math.cos(t)*r*.62)}" cy="${f1(y+Math.sin(t)*r*.62)}" rx="${f1(r*.5)}" ry="${f1(r*(n>8?.16:.33))}" transform="rotate(${f1(t*57.3)} ${f1(x+Math.cos(t)*r*.62)} ${f1(y+Math.sin(t)*r*.62)})" fill="${c}" stroke="${INK}" stroke-width=".5"/>`}return q+dot(x,y,r*.24,m)};
+  const lv=(x,y,l,t,c)=>`<path d="M${f1(x)} ${f1(y)}q${f1(Math.cos(t-.5)*l*.6)} ${f1(Math.sin(t-.5)*l*.6)} ${f1(Math.cos(t)*l)} ${f1(Math.sin(t)*l)}q${f1(Math.cos(t+.5)*l*.6-Math.cos(t)*l)} ${f1(Math.sin(t+.5)*l*.6-Math.sin(t)*l)} ${f1(-Math.cos(t)*l)} ${f1(-Math.sin(t)*l)}" fill="${c}" stroke="${INK}" stroke-width=".5"/>`;
+  if(k==='camphor'||k==='pom'){s+=`<path d="M57 78Q60 60 58 45M58 60L46 42M59 58L73 40" stroke="#6b5442" stroke-width="${k==='pom'?2.5:5}" fill="none"/>`;for(const[x,y,r]of[[44,32,16],[74,32,16],[59,20,17],[58,36,14]])s+=sym(x,y,k==='pom'?r*.85:r,k==='pom'?GR.pom:GR.ever,k==='pom'?[['#d9482c'],3,2.8]:0)}
+  else if(k==='jasmine'){s+=st(50,78,62,4,'#6b5a48',1.8)+st(66,78,54,6,'#6b5a48',1.8);for(let i=0;i<24;i++)s+=lv(pr(48,70),pr(8,74),13,pr(0,6.28),pk(GR.jas));for(let i=0;i<8;i++)s+=petals(pr(40,80),pr(8,66),5.5,5,'#fff','#f0d98a')}
+  else if(k==='hydrangea'||k==='rose'){s+=sym(60,52,25,GR[k]);for(const[x,y]of k==='rose'?[[45,40],[60,30],[76,42],[56,54],[70,60]]:[[42,42],[61,28],[79,43],[60,52]]){const r=k==='rose'?7:12;s+=`<path d="${blob(x,y,r,9)}" fill="${FL[k][0][0]}" stroke="${INK}" stroke-width=".7"/>`;for(let i=0;i<(k==='rose'?1:11);i++)s+=k==='rose'?`<path d="M${x-3} ${y}a3 3 0 1 1 4 3a5 5 0 0 1-6-4" fill="none" stroke="#a8405e" stroke-width=".8"/>`:dot(x+pr(-8,8),y+pr(-8,8),2,pk(['#c5b6ef','#b6c3f6','#8396e6']))}}
+  else if(k==='salvia'||k==='liriope'){const sv=k==='salvia';for(let i=0;i<24;i++){const x=pr(16,104);s+=sv?lv(60+pr(-24,24),pr(56,76),12,pr(3.4,6),pk(GR.salvia)):st(60,77,x,pr(38,62),pk(['#4c7846','#6d965c','#86aa6e']),2.3)}
+    for(let i=0;i<(sv?8:5);i++){const x=sv?28+i*9:42+i*9,t=pr(6,18)+(sv?0:14);s+=st(60+(x-60)*.4,74,x,t+20);for(let j=0;j<(sv?13:8);j++)s+=dot(x+pr(-2.6,2.6),t+j*(sv?2.6:2.6),sv?2.5:2.1,pk(sv?['#5a49c8','#7466d8','#8d82e4']:['#9a6fd0','#b48fe0']))}}
+  else if(k==='begonia'){for(const[x,y]of[[40,40],[60,24],[80,38]]){s+=st(60,77,x,y,'#b0645a',1.8);for(let i=0;i<5;i++)s+=petals(x+pr(-10,10),y+pr(-6,8),4.6,4,pk(FL.begonia[0]),'#f2c230')}for(let i=0;i<9;i++)s+=lv(60+pr(-18,18),pr(54,72),22,pr(2.8,6.6),pk(GR.begonia))}
+  else if(k==='narcissus'){for(let i=0;i<11;i++)s+=st(60+pr(-8,8),78,60+pr(-32,32),pr(24,44),pk(['#6d965c','#86aa6e']),3);for(const[x,y]of[[42,24],[61,14],[79,26]]){s+=st(60,78,x,y);s+=petals(x-5,y,8.5,6,'#fffbe8','#f5b51e')+petals(x+6,y+5,8,6,'#fffbe8','#f5b51e')}}
+  else{const d=k==='daisy';for(let i=0;i<14;i++)s+=lv(60+pr(-26,26),pr(58,74),d?10:19,pr(3,6.4),pk(GR[k]));for(let i=0;i<(d?13:6);i++){const x=d?pr(24,96):30+i*12,y=d?pr(28,60):pr(12,34);s+=st(60+(x-60)*.3,74,x,y);s+=petals(x,y,d?6:9.5,d?13:6,d?'#fff':pk(FL.anemone[0]),'#f2c230')}}
+  return `<svg viewBox="8 0 104 82" aria-hidden="true">${s}</svg>`}
+
+const bricks=(x0,y0,x1,y1,w,h)=>{let s='';for(let j=0,y=y0;y<y1-.5;y+=h,j++)for(let x=x0-(j%2)*w/2;x<x1-.5;x+=w){const a=Math.max(x,x0),b=Math.min(x+w,x1);if(b-a>1)s+=`<rect x="${f1(a+.5)}" y="${f1(y+.5)}" width="${f1(b-a-1)}" height="${f1(Math.min(h,y1-y)-1)}" fill="${pk(['#c98a72','#bf7a62','#d39a82','#b87058'])}" stroke="#7c4a3a" stroke-width=".4"/>`}return s};
+const stip=(x0,y0,x1,y1,n,cs,ok)=>{let s='';for(let i=0;i<n;i++){const x=pr(x0,x1),y=pr(y0,y1);if(!ok||ok(x,y))s+=dot(x,y,pr(.6,1.9),pk(cs))}return s};
+const boards=(x0,y0,x1,y1,n)=>{let s='';const h=(y1-y0)/n;for(let i=0;i<n;i++)s+=`<rect x="${f1(x0)}" y="${f1(y0+i*h)}" width="${f1(x1-x0)}" height="${f1(h)}" fill="${pk(['#c9a47c','#bd966d','#d3b08a'])}" stroke="#6b4f36" stroke-width=".7"/>`+`<path d="M${f1(x0+6)} ${f1(y0+(i+.5)*h)}h${f1((x1-x0)*pr(.3,.8))}" stroke="#8d6a48" stroke-width=".5" opacity=".7"/>`;return s};
+const DEFS=`<defs><filter id="wash" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 1.5 0 0 0 -.66"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="d"/><feMergeNode in="w"/></feMerge></filter></defs>`;
+
+function drawPlan(){ps=7;const K=120,x=u=>78+(6.2-u)*K,y=z=>152+z*K,R=(u0,u1,z0,z1,a)=>`<rect x="${f1(x(u1))}" y="${f1(y(z0))}" width="${f1((u1-u0)*K)}" height="${f1((z1-z0)*K)}" ${a}/>`;
+  const B=y(4.6),open=S.patio==='open';let g='',top='',tags='';
+  const tag=(k,u,z)=>{tags+=`<circle cx="${f1(x(u))}" cy="${f1(y(z))}" r="9.5" fill="#fff" stroke="${INK}" stroke-width="1.1"/><text x="${f1(x(u))}" y="${f1(y(z)+4.6)}" font-size="13" font-weight="600">${num(k)}</text>`};
+  // grounds
+  g+=R(-.12,6.32,0,4.72,'fill="#eceae4"')+R(0,6.2,0,4.6,'fill="#b99c7c"')+stip(x(6.2),y(0),x(0),B,1500,['#8a6b4e','#a08060','#d0b592','#75583e']);
+  for(const[u0,u1,z0,z1]of[[.1,1.5,2.8,4.5],[1.3,3.8,3.75,4.5],[5,6.1,2.1,4.5],[5.78,6.1,.2,1.5]])for(let i=0;i<14;i++)g+=`<path d="${blob(x(pr(u0,u1)),y(pr(z0,z1)),pr(12,26),8)}" fill="${pk(['#a9bd86','#bccb9c','#98b077'])}" opacity=".55"/>`;
+  g+=R(0,5.7,0,1.6,'fill="#d3d1cb" stroke="'+INK+'"')+stip(x(5.7),y(0),x(0),y(1.6),420,['#b5b2aa','#c2bfb7','#9f9c94'])+`<path d="M${x(3.8)} ${y(0)}V${y(1.6)}M${x(1.9)} ${y(0)}V${y(1.6)}M${x(5.7)} ${y(.8)}H${x(0)}" stroke="#96938b" stroke-width=".8"/>`;
+  const e=[];for(let u=0;u<=3.901;u+=.1)e.push(f1(x(u))+' '+f1(y(edge(u))));
+  g+=`<path d="M${x(3.9)} ${y(1.95)}H${x(0)}L${e.join('L')}Z" fill="#e6dabf" stroke="${INK}" stroke-width=".8"/>`+stip(x(3.9),y(1.97),x(0),y(3.5),1700,['#b9a884','#cdbd9b','#a3926f','#f5eedd'],(a,b)=>b<y(edge(6.2-(a-78)/K))-3);
+  g+=bricks(x(4.9),y(1.95),x(3.9),B,25,12.6);
+  for(let u=.06;u<3.86;u+=.115){const s=(edge(u+.02)-edge(u-.02))/.04;g+=`<rect x="-6" y="-5.5" width="12" height="11" transform="translate(${f1(x(u))} ${f1(y(edge(u)))}) rotate(${f1(-Math.atan(s)*57.3)})" fill="${pk(['#c07c64','#b56c54','#cb8f78'])}" stroke="#7c4a3a" stroke-width=".6"/>`}
+  for(const[a,b]of[[.5,2.1],[2.13,3.75],[3.78,5.25]])g+=boards(x(b),y(1.61),x(a),y(1.95),4);
+  g+=R(.4,.85,2,2.45,'fill="#ece7da" stroke="'+INK+'"')+`<path d="M${x(.72)} ${y(2.225)}h23M${x(.625)} ${y(2.13)}v23" stroke="${INK}" stroke-width=".7"/>`;
+  // plants, low to high
+  BEDS.liriope.forEach(p=>g+=tuft(x(p[0]),y(p[1]),17,['#5f8650','#7fa56a','#4c7344','#a48bc8']));
+  BEDS.narcissus.forEach(p=>{for(let i=0;i<6;i++)g+=dot(x(p[0])+pr(-13,13),y(p[1])+pr(-11,11),2.6,'#ffe88f',` stroke="${INK}" stroke-width=".5"`)});
+  g+=sym(x(5.95),y(1.15),.24*K,GR.ever);
+  for(const k of['daisy','anemone','begonia','salvia','rose','hydrangea'])BEDS[k].forEach(p=>{g+=sym(x(p[0]),y(p[1]),RAD[k]*K,GR[k],FL[k]);tag(k,...p)});
+  const J=(a,b,h)=>{for(let t=a;t<b;t+=.17)g+=sym(...h(t),pr(10,14),GR.jas,[['#fff'],4,1.8])};
+  J(1,3.8,t=>[x(t),B-9]);J(1.6,3.75,t=>[x(6.2)+9,y(t)]);J(3.5,4.4,t=>[x(0)-9,y(t)]);tag('jasmine',2.6,4.5);tag('jasmine',6.1,3);tag('jasmine',.1,3.95);
+  for(let u=4.92;u<5.5;u+=.18)g+=sym(x(u),B-17,16,GR.ever);
+  tag('liriope',1.75,edge(1.75)+.2);tag('liriope',5.05,3.12);tag('narcissus',3,3.86);
+  // rose arch
+  for(const z of[2.35,3.3])g+=`<path d="M${x(.08)} ${y(z)}H${x(.44)}" stroke="${INK}" stroke-width="2.4"/>`;g+=`<path d="M${x(.1)} ${y(2.35)}V${y(3.3)}M${x(.42)} ${y(2.35)}V${y(3.3)}" stroke="${INK}" stroke-width="1.6"/>`;for(let z=2.4;z<3.3;z+=.2)g+=sym(x(.26)+pr(-7,7),y(z),13,GR.rose,[FL.rose[0],4,3.2]);
+  // furniture
+  g+=`<g>${boards(x(3.47),y(3.0),x(2.23),y(3.42),4)}</g>`;
+  const wk='fill="#4a4b50" stroke="#17181a"';g+=R(1.95,2.4,.63,1.07,wk+' rx="2"');for(const u of[1.25,3.05])g+=R(u-.32,u+.32,.49,1.15,wk+' rx="9"')+R(u-.23,u+.23,.62,1.15,'fill="#6d6f75" stroke="#17181a" rx="5"');
+  for(const u of[3.45,5.42,.62]){g+=dot(x(u),y(1.38),20,'#c77a59',` stroke="${INK}"`)+sym(x(u),y(1.38),15,GR.daisy,[FL.daisy[0],14,2])}tag('daisy',3.45,1.38);
+  g+=R(.04,.32,.37,1.2,'fill="#c9a47c" stroke="#6b4f36"');for(const z of[.56,.8,1.02])g+=tuft(x(.18),y(z),15,['#a9c98a','#7ea95f','#cfe0b2']);
+  // pomegranate and camphors
+  g+=sym(x(5.28),y(4.28),.42*K,GR.pom,[['#d9482c'],7,3.6]);tag('pom',5.28,4.22);
+  for(const[u,z]of[[.6,4.22],[5.68,4.12],[5.86,2.06]]){top+=`<path d="${blob(x(u),y(z),1.45*K,26,.05)}" fill="#5f8559" fill-opacity=".1" stroke="#3f6240" stroke-width="1.1" stroke-dasharray="7 4"/>`;g+=`<path d="${blob(x(u),y(z),25,9,.12)}" fill="#8a705a" stroke="${INK}" stroke-width="1.6"/><circle cx="${f1(x(u))}" cy="${f1(y(z))}" r="15" fill="#a88d74" stroke="${INK}" stroke-width=".7"/><circle cx="${f1(x(u))}" cy="${f1(y(z))}" r="8" fill="none" stroke="${INK}" stroke-width=".6"/>`;tag('camphor',u,z)}
+  // pergola overhead
+  let pg='';if(!open){for(let i=0;i<11;i++)pg+=R(.42+i*.508-.025,.42+i*.508+.025,.06,2.1,'fill="#c08d5c" fill-opacity=".8" stroke="#6b4a2c" stroke-width=".7"');for(const z of[.14,1.5])pg+=R(.22,5.7,z-.04,z+.04,'fill="#a87849" stroke="#6b4a2c"');for(const u of[.42,5.5])for(const z of[.14,1.5])pg+=R(u-.06,u+.06,z-.06,z+.06,'fill="#5a3d24"');
+    const vn=S.patio==='vine';for(let i=0;i<26;i++)pg+=`<g opacity=".88">${sym(x(pr(.35,5.55)),y(pr(1.35,2.02)),pr(11,18),vn?GR.vine:GR.jas,vn?[['#f58148','#ee6d38'],3,3.6]:[['#fff'],6,2])}</g>`}
+  // fences, gate, house
+  const F='fill="none" stroke="'+INK+'"';let l=`<path d="M${x(4.76)} ${B}H${x(6.2)}V${y(0)}M${x(0)} ${y(0)}V${B}H${x(3.98)}" ${F} stroke-width="5"/><path d="M${x(4.76)} ${B}H${x(6.2)}V${y(0)}M${x(0)} ${y(0)}V${B}H${x(3.98)}" fill="none" stroke="#e9dcc3" stroke-width="2"/>`;
+  l+=`<path d="M${x(3.98)} ${B}V${B-.78*K}" ${F} stroke-width="3"/><path d="M${x(3.98)} ${B-.78*K}A${.78*K} ${.78*K} 0 0 0 ${x(4.76)} ${B}" ${F} stroke-width=".9" stroke-dasharray="4 3"/>`;
+  l+=`<path d="M${x(5.7)} 52V${y(0)}H${x(0)}V52" fill="#fff" stroke="${INK}" stroke-width="7"/><path d="M${x(5.7)-8} 52H${x(3.2)}l8 -11l14 22l8 -11H${x(0)+8}" ${F} stroke-width="1.2"/>`;
+  for(const[a,b]of[[3.8,5.05],[.9,2.2]])l+=`<path d="M${x(b)} ${y(0)}H${x(a)}" stroke="#fff" stroke-width="7"/><path d="M${x(b)} ${y(0)-3}H${x((a+b)/2)+6}M${x((a+b)/2)-6} ${y(0)+3}H${x(a)}M${x(b)} ${y(0)-5}v10M${x(a)} ${y(0)-5}v10" stroke="${INK}" stroke-width="2"/>`;
+  l+=`<path d="M${x(5.7)-3} 70H${x(6.2)}V${y(0)}H${x(5.7)-3}" fill="#efece4" stroke="${INK}" stroke-width="2"/>`+dot(x(5.62),y(.09),4.5,'#3b7fb8',` stroke="${INK}"`);
+  if(open||1)l+=`<path d="M${x(5.7)} ${y(.95)}H${x(0)}" stroke="${INK}" stroke-width="1.1" stroke-dasharray="10 4 2 4" opacity=".8"/>`;
+  // dimensions
+  const T=(X,Y,t,s=15,a='')=>`<text x="${f1(X)}" y="${f1(Y)}" font-size="${s}" ${a}>${t}</text>`,tk=(X,Y)=>`<path d="M${f1(X-5)} ${f1(Y+5)}l10 -10" stroke="${INK}" stroke-width="1.6"/>`;
+  let d=`<path d="M${x(6.2)} ${B+34}H${x(0)}M${x(0)+34} ${y(0)}V${B}M${x(6.2)} ${B+10}v30M${x(0)} ${B+10}v30M${x(0)+12} ${y(0)}h28M${x(0)+12} ${y(1.6)}h28M${x(0)+12} ${B}h28" stroke="${INK}" stroke-width=".9"/>`+tk(x(6.2),B+34)+tk(x(0),B+34)+tk(x(0)+34,y(0))+tk(x(0)+34,y(1.6))+tk(x(0)+34,B);
+  d+=T(x(3.1),B+29,'6.20 m')+T(0,0,'1.60 m',15,`transform="translate(${x(0)+52} ${y(.8)}) rotate(-90)"`)+T(0,0,'3.00 m',15,`transform="translate(${x(0)+52} ${y(3.1)}) rotate(-90)"`);
+  d+=T(0,0,'LANEWAY',16,`transform="translate(46 ${y(2.3)}) rotate(-90)" letter-spacing="3"`)+T(x(4.37),B+58,'GATE',15)+T(x(2.5),B+64,'PATHWAY',16,'letter-spacing="3"');
+  // scale bar and north: the garden side faces about 145 degrees, so north sits 35 degrees right of up
+  const by=B+74;d+=`<path d="M${x(6.2)} ${by}h${K*2}v8h${-K*2}z" fill="#fff" stroke="${INK}"/><path d="M${x(6.2)} ${by}h${K/2}v8h${-K/2}zM${x(6.2)+K} ${by}h${K/2}v8h${-K/2}z" fill="${INK}"/>`+T(x(6.2),by+24,'0',13)+T(x(6.2)+K,by+24,'1',13)+T(x(6.2)+K*2,by+24,'2 m',13);
+  d+=`<g transform="translate(${x(.35)} ${by+6}) rotate(35)"><circle r="19" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M0 -27L9 13L0 6L-9 13Z" fill="${INK}"/><text y="-31" font-size="15" font-weight="600">N</text></g>`;
+  const L=(u,z,t,s=16)=>t.split('|').map((q,i)=>`<text class="h" x="${f1(x(u))}" y="${f1(y(z)+i*17)}" font-size="${s}">${q}</text>`).join('');
+  const lab=`<text x="${x(2.85)}" y="112" font-size="20">HOUSE</text>`+T(x(5.95),y(0)-26,'STORE',12)+L(4.35,.55,'PATIO')+L(4.4,3.1,'BRICK|PATH')+L(2.55,2.4,'GRAVEL COURT')+L(2.85,3.27,'BENCH',14)+L(2.9,1.83,'TIMBER STEP',14)+L(.62,2.2,'DRAIN',13)+L(.42,2.72,'ROSE|ARCH',13)+(open?'':L(2.2,1.36,S.patio==='vine'?'PERGOLA WITH TRUMPET VINE':'PERGOLA WITH STAR JASMINE',14))+L(.42,.28,'SHELF',13)+L(5.95,1.18,'TEA|TREE',12)+L(5.5,.3,'TAP',12)+L(1.55,.2,'LEDGE ABOVE',12);
+  $('draw').innerHTML=`<svg viewBox="0 0 900 820" font-family="Figtree,system-ui,sans-serif" text-anchor="middle" fill="${INK}"><style>.h{paint-order:stroke;stroke:#fff;stroke-width:4.5px;stroke-linejoin:round;font-weight:600}</style>${DEFS}<g filter="url(#wash)">${g}</g>${top}${pg}${l}${tags}${lab}${d}</svg>`}
+$('pal').querySelector('.p').innerHTML=PAL.map((p,i)=>`<div>${icon(p[0])}<b><span class="n">${i+1}</span>${p[1]}</b><i>${p[2]}</i>Qty ${p[3]||BEDS[p[0]].length}</div>`).join('');
+{const w=(t,a)=>`<div><svg viewBox="0 0 84 46" preserveAspectRatio="none" aria-hidden="true">${a}<rect x=".7" y=".7" width="82.6" height="44.6" fill="none" stroke="${INK}" stroke-width="1.4"/></svg>${t}</div>`,bg=c=>`<rect width="84" height="46" fill="${c}"/>`;
+$('mat').querySelector('.m').innerHTML=w('Reclaimed brick',bricks(0,0,84,46,21,11.5))+w('Fine gravel',bg('#e6dabf')+stip(2,2,82,44,240,['#b9a884','#a3926f','#f5eedd']))+w('Timber step, existing',boards(0,0,84,46,4))+w('Concrete, existing',bg('#d3d1cb')+stip(2,2,82,44,90,['#b5b2aa','#9f9c94']))+w('Compost and mulch',bg('#8d6b4d')+stip(2,2,82,44,200,['#6b4d35','#a98662','#573d29']))+w('Painted timber fence',bg('#fff')+Array.from({length:9},(_,i)=>`<rect x="${3+i*9}" y="5" width="7.4" height="39" fill="#ece7d6" stroke="#8b8478" stroke-width=".8"/>`).join(''))}
+drawPlan();
+
+const boot=d=>{Object.assign(S,d||{});if(d)drawPlan();try{start()}catch(e){console.error(e);$('msg').hidden=false;$('msg').textContent='The 3D view needs WebGL and could not start here. Try a recent version of Chrome, Edge or Safari.'}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 function start(){
@@ -184,8 +318,6 @@ const P={
 function climber(side,a,b,h,cols,flower,fc,n){for(let i=0;i<n;i++){const t=r(a,b),y=h*(1-Math.pow(rnd(),1.7)*.96)+.02,off=r(.04,.15);
   const p=side==='s'?[X(t),D-off]:side==='w'?[X(W)+off,t]:[X(0)-off,t];
   if(flower&&i%5===0)put('ball',p[0],y,p[1]+(side==='s'?-.04:0),fc[1],fc[1],fc[1],fc[0]);else leaf(p[0],y,p[1],.1,pick(cols))}}
-const smooth=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
-const edge=u=>2.56+.94*smooth(.75,1.95,u); // where gravel meets the border
 
 function pickets(){const cs=['#8a6f52','#7d6a4a','#77704c','#94775a'],q='#6f5a42',wire='#e9e9e4';
   const side=(k,a,b,h)=>{const n=Math.round((b-a)/.16),st=(b-a)/n,at=(t,y,w,H,c,o=0)=>k==='s'?box(t,y,D+o,w,H,.022,c,'s'):box(k==='e'?-o:W+o,y,t,.022,H,w,c,k);
@@ -312,15 +444,7 @@ function build(){
     for(const u of[2.27,3.43]){box(u,.02,3.05,.05,.6,.05,bw);box(u,.02,3.4,.05,.88,.05,bw);box(u,.61,3.21,.06,.03,.42,bw)}
     for(const[u,z,y,s]of[[3.45,1.38,.3,.17],[5.42,1.38,.3,.17],[.62,1.38,.3,.18]]){put('pot',X(u),y+s*.85,z,s,s*1.7,s,'#bb6647');P.daisy(u,z,y+s*1.6,s*1.1)}
     // Borders
-    [[.5,3.62],[1.32,3.85],[2.2,4.12],[5.72,3.52]].forEach(p=>P.hydrangea(...p));
-    [[3.35,4.15],[5.62,2.85]].forEach(p=>P.rose(...p));
-    [[3.66,3.86],[5.2,3.45],[5.18,2.75],[5.3,2.45]].forEach(p=>P.salvia(...p));
-    [[.82,3.02],[1.02,3.42],[1.78,3.86],[2.62,3.85]].forEach(p=>P.begonia(...p));
-    [[2.78,4.2],[1.05,4.2],[5.3,3.85],[5.95,3.75]].forEach(p=>P.anemone(...p));
-    for(let u=1.2;u<3.75;u+=.3)P.liriope(u,edge(u)+.2);for(let z=2.1;z<4.4;z+=.3)P.liriope(5.05,z);
-    [[.95,2.76],[3.72,4.3],[5.42,2.12]].forEach(p=>P.daisy(...p));
-    [[1.6,4.2],[2.4,3.85],[3,3.86],[1,3.75],[.6,3.2],[5.4,3],[5.35,2.4],[5.4,3.55],[3.5,3.8]].forEach(p=>P.narcissus(...p));
-    [[5.95,.75],[5.95,.42]].forEach(p=>P.liriope(...p));
+    for(const k in BEDS)BEDS[k].forEach(p=>P[k](...p));
     const J=['#28492a','#35603a','#4c7a45'];climber('s',.95,3.85,S.fence,J,on('jasmine'),['#fffdf2',.026],950);climber('w',.1,3.7,S.fence,J,on('jasmine'),['#fffdf2',.026],900);
     climber('e',3.35,4.4,S.fence,J,on('jasmine'),['#fffdf2',.026],260);
   }
@@ -354,7 +478,7 @@ const SAY={new:'A brick path from gate to patio, deep flower borders and one ben
 function ui(){document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[g.dataset.k]===b.dataset.v)));
   $('tree').setAttribute('aria-pressed',S.tree);$('lab').setAttribute('aria-pressed',S.lab);$('hour').value=S.hour;$('fence').value=S.fence;
   $('hourv').textContent=Math.floor(S.hour)+(S.hour%1?':30':':00');$('fencev').textContent=(+S.fence).toFixed(2)+' m';$('say').textContent=SAY[S.mode];$('fence').disabled=S.mode==='now';document.querySelectorAll('[data-k=patio] button').forEach(b=>b.disabled=S.mode==='now')}
-document.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;S[k]=b.dataset.v;ui();k==='view'?view():build()});
+document.querySelectorAll('[data-k]').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k;S[k]=b.dataset.v;ui();if(k==='patio')drawPlan();k==='view'?view():build()});
 $('tree').onclick=()=>{S.tree=!S.tree;ui();build()};$('lab').onclick=()=>{S.lab=!S.lab;ui();draw()};
 $('hour').oninput=e=>{S.hour=+e.target.value;ui();light()};
 let wait=0;$('fence').oninput=e=>{S.fence=+e.target.value;ui();if(!wait)wait=requestAnimationFrame(()=>{wait=0;build()})};
